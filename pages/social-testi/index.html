@@ -143,11 +143,11 @@ body{margin:0;background:#001b3f}
 </div>
 <figure class="oft-figure">
 <div class="oft-heroframe" data-open="hero">
-<img class="oft-thumb" data-thumb="hero" src="images/hajaj-interview.webp" alt="" loading="eager">
+<img class="oft-thumb" data-thumb="hero" src="images/myfly.webp" alt="" loading="eager">
 <div class="oft-shade" style="background:linear-gradient(to top,rgba(0,19,46,.55),transparent 45%)"></div>
-<button type="button" class="oft-play oft-play--hero" aria-label="נגן את הסרטון של קבוצת חג׳ג׳" data-open="hero"><span><svg class="oft-glow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span></button>
+<button type="button" class="oft-play oft-play--hero" aria-label="נגן את הסרטון של MY FLY" data-open="hero"><span><svg class="oft-glow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span></button>
 </div>
-<figcaption class="oft-cap"><strong>קבוצת חג׳ג׳</strong> · סגנון ראיון</figcaption>
+<figcaption class="oft-cap"><strong>MY FLY</strong> · מתחם כדורסל קופצני</figcaption>
 </figure>
 </div>
 </section>
@@ -222,8 +222,9 @@ body{margin:0;background:#001b3f}
 
   // p: yt = video site testimonial, tt = short-video app (u = account), ig = photo app reel, dr = Drive file.
   // wide: true = horizontal clip.
-  var HERO = { key: 'hero', p: 'ig', id: 'C3fjH1WITWp', img: 'hajaj-interview', name: 'קבוצת חג׳ג׳', role: 'סגנון ראיון' };
+  var HERO = { key: 'hero', p: 'tt', u: 'myflyisrael', id: '7359991641937071378', img: 'myfly', name: 'MY FLY', role: 'מתחם כדורסל קופצני' };
   var WORK = [
+    { key: 'w-hajaj-1', p: 'ig', id: 'C3fjH1WITWp', img: 'hajaj-interview', name: 'קבוצת חג׳ג׳', role: 'סגנון ראיון' },
     { key: 'w-hajaj-2', p: 'ig', id: 'C8pN1sIofh0', img: 'hajaj-social', name: 'קבוצת חג׳ג׳', role: 'סגנון סושיאל' },
     { key: 'w-eden-ofek', p: 'tt', u: 'ofekadanek1', id: '7641591957306772743', img: 'eden-ofek', name: 'עדן חסון ואופק אדנק', role: '' },
     { key: 'w-eden-quiz', p: 'tt', u: 'edennhason', id: '7667244596983958805', img: 'eden-quiz', name: 'עדן חסון', role: 'חידון' },
@@ -234,7 +235,6 @@ body{margin:0;background:#001b3f}
   ];
   var MORE = [
     { key: 'm-tal', p: 'ig', id: 'C1hmOz-MnNQ', img: 'tal-partok', name: 'טל פרטוק', role: 'מכללה למסחר בשוק ההון' },
-    { key: 'm-myfly', p: 'tt', u: 'myflyisrael', id: '7359991641937071378', img: 'myfly', name: 'MY FLY', role: 'מתחם כדורסל קופצני' },
     { key: 'm-matan', p: 'tt', u: 'matanleviofficial', id: '7630157369225301269', img: 'matan-levi', name: 'מתן לוי', role: 'זמר' },
     { key: 'm-sake', p: 'tt', u: 'sako_jpn', id: '7337729260028726529', img: 'sake', name: 'Sake Jpn', role: 'מסעדה' },
     { key: 'm-nafis', p: 'tt', u: 'nafis_beersheva', id: '7338127723937729794', img: 'nafis', name: 'נאפיס', role: 'מסעדה' },
@@ -244,7 +244,7 @@ body{margin:0;background:#001b3f}
 
   // the plugin rewrites only paths written in the HTML, so the image folder is read off the hero image
   var heroImg = document.querySelector('[data-thumb="hero"]');
-  var BASE = heroImg.src.replace(/hajaj-interview\.webp.*$/, '');
+  var BASE = heroImg.src.replace(/myfly\.webp.*$/, '');
   function poster(t) {
     if (t.img) return BASE + t.img + '.webp';
     if (t.p === 'yt') return YTIMG + t.id + (t.wide ? '/maxresdefault.jpg' : '/oar2.jpg');
