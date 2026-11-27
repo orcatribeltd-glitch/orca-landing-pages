@@ -129,6 +129,11 @@ body{margin:0;background:#001b3f}
 .oft-heroq__who{display:block;margin-top:10px;font-size:15px;font-weight:400;color:#b9c0d0}
 .oft-heroq__who strong{color:#fff;font-weight:700;text-shadow:none}
 .oft-cap{max-width:34ch;text-align:center;text-wrap:balance}
+.oft-vsl{background:#00132e;padding:clamp(64px,8vw,104px) 20px;text-align:center}
+.oft-vsl+.oft-end{background:#001b3f}
+.oft-vsl__in{max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.oft-vsl__cue{font-weight:700;font-size:clamp(20px,2.6vw,26px);color:#fff;margin:14px 0 0 !important}
+.oft-vslframe{position:relative;width:100%;aspect-ratio:16 / 9;margin-top:clamp(28px,4vw,40px);border-radius:22px;border:1px solid #32e9da;overflow:hidden;background:#0a1f3d;cursor:pointer;box-shadow:-10px 10px 0 -1px #00132e,-10px 10px 0 0 #e50088,0 0 48px rgba(50,233,218,.18)}
 </style>
 </head>
 <body>
@@ -188,6 +193,18 @@ body{margin:0;background:#001b3f}
 </div>
 </div>
 <div class="oft-rail" id="oft-rail-m"></div>
+</section>
+
+<section class="oft-vsl">
+<div class="oft-vsl__in">
+<h2>רוצה להבין איך אנחנו <span class="oft-echo"><i aria-hidden="true">עושים את זה</i><b>עושים את זה</b></span>?</h2>
+<p class="oft-vsl__cue">צפה בהדרכה המלאה!</p>
+<div class="oft-vslframe" data-open="vsl">
+<img class="oft-thumb" src="https://i.ytimg.com/vi/6VWl6zoVfh4/maxresdefault.jpg" alt="" loading="lazy">
+<div class="oft-shade" style="background:linear-gradient(to top,rgba(0,19,46,.5),transparent 45%)"></div>
+<button type="button" class="oft-play oft-play--hero" aria-label="נגן את ההדרכה המלאה" data-open="vsl"><span><svg class="oft-glow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span></button>
+</div>
+</div>
 </section>
 
 <section class="oft-end">
@@ -313,7 +330,7 @@ body{margin:0;background:#001b3f}
   });
 
   // video modal
-  var byKey = { hero: HERO };
+  var byKey = { hero: HERO, vsl: { key: 'vsl', p: 'yt', id: '6VWl6zoVfh4', wide: true, name: 'ההדרכה המלאה', role: 'איך יוצרים תוכן שמגיע למאות אלפי צפיות' } };
   WORK.concat(MORE).forEach(function (t) { byKey[t.key] = t; });
   var modal = document.getElementById('oft-modal'), box = document.getElementById('oft-box'),
       player = document.getElementById('oft-player'), who = document.getElementById('oft-who'),
