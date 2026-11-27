@@ -143,7 +143,7 @@ body{margin:0;background:#001b3f}
 </div>
 <figure class="oft-figure">
 <div class="oft-heroframe" data-open="hero">
-<img class="oft-thumb" data-thumb="hero" alt="" loading="eager">
+<img class="oft-thumb" data-thumb="hero" src="images/hajaj-interview.webp" alt="" loading="eager">
 <div class="oft-shade" style="background:linear-gradient(to top,rgba(0,19,46,.55),transparent 45%)"></div>
 <button type="button" class="oft-play oft-play--hero" aria-label="נגן את הסרטון של קבוצת חג׳ג׳" data-open="hero"><span><svg class="oft-glow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span></button>
 </div>
@@ -242,8 +242,11 @@ body{margin:0;background:#001b3f}
     { key: 'm-omer', p: 'yt', id: 'YaLGdqV3Fmw', name: 'עומר בוני', role: 'מאמן כושר אונליין' }
   ];
 
+  // the plugin rewrites only paths written in the HTML, so the image folder is read off the hero image
+  var heroImg = document.querySelector('[data-thumb="hero"]');
+  var BASE = heroImg.src.replace(/hajaj-interview\.webp.*$/, '');
   function poster(t) {
-    if (t.img) return 'images/' + t.img + '.webp';
+    if (t.img) return BASE + t.img + '.webp';
     if (t.p === 'yt') return YTIMG + t.id + (t.wide ? '/maxresdefault.jpg' : '/oar2.jpg');
     return '';
   }
@@ -283,7 +286,6 @@ body{margin:0;background:#001b3f}
   }
   render('oft-rail-w', WORK, true);
   render('oft-rail-m', MORE, true);
-  document.querySelector('[data-thumb="hero"]').src = poster(HERO);
 
   // carousel arrows (RTL: later cards are to the left)
   document.querySelectorAll('.oft-arrows').forEach(function (wrap) {
