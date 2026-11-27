@@ -124,6 +124,11 @@ body{margin:0;background:#001b3f}
 .oft-ext{align-self:center;font-size:14px;color:#b9c0d0 !important;text-decoration:underline !important;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
 .oft-ext:hover{color:#fff !important}
 .oft-player.is-ig{background:#fff}
+.oft-heroq{max-width:30ch;margin:0 auto !important;text-align:center;font-weight:300;font-size:clamp(20px,2.6vw,26px) !important;line-height:1.45;color:#fff;text-wrap:balance}
+.oft-heroq strong{font-weight:900;color:#32e9da;text-shadow:0 0 18px rgba(50,233,218,.5)}
+.oft-heroq__who{display:block;margin-top:10px;font-size:15px;font-weight:400;color:#b9c0d0}
+.oft-heroq__who strong{color:#fff;font-weight:700;text-shadow:none}
+.oft-cap{max-width:34ch;text-align:center;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -142,12 +147,13 @@ body{margin:0;background:#001b3f}
 <span class="oft-dash" aria-hidden="true"><i style="top:0;right:0;background:linear-gradient(270deg,transparent,#32e9da)"></i><i style="top:6px;right:7px;background:linear-gradient(270deg,transparent,#e50088)"></i></span>
 </div>
 <figure class="oft-figure">
+<blockquote class="oft-heroq">״מהרגע שהתחלנו לעבוד עם חגי והצוות שלו, הבאנו <strong>באזור ה-14,000 לקוחות</strong> בצורה אורגנית לחלוטין, <strong>בלי שקל</strong>.״<span class="oft-heroq__who"><strong>מעוז מזר</strong> · הבעלים של MY FLY</span></blockquote>
 <div class="oft-heroframe" data-open="hero">
 <img class="oft-thumb" data-thumb="hero" src="images/myfly.webp" alt="" loading="eager">
 <div class="oft-shade" style="background:linear-gradient(to top,rgba(0,19,46,.55),transparent 45%)"></div>
-<button type="button" class="oft-play oft-play--hero" aria-label="נגן את הסרטון של MY FLY" data-open="hero"><span><svg class="oft-glow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span></button>
+<button type="button" class="oft-play oft-play--hero" aria-label="נגן את העדות של מעוז מזר מ-MY FLY" data-open="hero"><span><svg class="oft-glow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></span></button>
 </div>
-<figcaption class="oft-cap"><strong>MY FLY</strong> · מתחם כדורסל קופצני</figcaption>
+<figcaption class="oft-cap"><strong>MY FLY</strong> · מגרשי כדורסל קופצניים, שנותנים לכל אחד להרגיש כמו שחקן NBA. סניפים בחיפה ובירושלים.</figcaption>
 </figure>
 </div>
 </section>
@@ -222,7 +228,7 @@ body{margin:0;background:#001b3f}
 
   // p: yt = video site testimonial, tt = short-video app (u = account), ig = photo app reel, dr = Drive file.
   // wide: true = horizontal clip.
-  var HERO = { key: 'hero', p: 'tt', u: 'myflyisrael', id: '7359991641937071378', img: 'myfly', name: 'MY FLY', role: 'מתחם כדורסל קופצני' };
+  var HERO = { key: 'hero', p: 'yt', id: 'akcUcq8IRZ8', img: 'myfly', name: 'מעוז מזר', role: 'הבעלים של MY FLY' };
   var WORK = [
     { key: 'w-hajaj-1', p: 'ig', id: 'C3fjH1WITWp', img: 'hajaj-interview', name: 'קבוצת חג׳ג׳', role: 'סגנון ראיון' },
     { key: 'w-hajaj-2', p: 'ig', id: 'C8pN1sIofh0', img: 'hajaj-social', name: 'קבוצת חג׳ג׳', role: 'סגנון סושיאל' },
@@ -234,6 +240,7 @@ body{margin:0;background:#001b3f}
     { key: 'w-ohad-pass', p: 'ig', id: 'CuFEu2Rgr3o', img: 'ohad-passport', name: 'אוהד הנווד', role: 'עם פספורט' }
   ];
   var MORE = [
+    { key: 'm-myfly', p: 'tt', u: 'myflyisrael', id: '7359991641937071378', img: 'myfly', name: 'MY FLY', role: 'מגרשי כדורסל קופצניים' },
     { key: 'm-tal', p: 'ig', id: 'C1hmOz-MnNQ', img: 'tal-partok', name: 'טל פרטוק', role: 'מכללה למסחר בשוק ההון' },
     { key: 'm-matan', p: 'tt', u: 'matanleviofficial', id: '7630157369225301269', img: 'matan-levi', name: 'מתן לוי', role: 'זמר' },
     { key: 'm-sake', p: 'tt', u: 'sako_jpn', id: '7337729260028726529', img: 'sake', name: 'Sake Jpn', role: 'מסעדה' },
