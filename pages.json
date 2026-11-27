@@ -117,5 +117,12 @@
     "slug": "fitness-testi",
     "title": "עבודות בתחום הכושר – אורקה טרייב",
     "template": "templates/fitness-testi.json"
+  },
+  {
+    "site": "orcatribe.co.il",
+    "name": "social-testi",
+    "slug": "social-testi",
+    "title": "עבודות בסושיאל – אורקה טרייב",
+    "template": "templates/social-testi.json"
   }
 ]
