@@ -3,7 +3,7 @@
  * Plugin Name: Orca Landing Pages (GitHub)
  * Plugin URI:  https://github.com/orcatribeltd-glitch/orca-landing-pages
  * Description: מציג דפי נחיתה ישירות מריפו GitHub ([landing_page name="…"]), ויוצר עמודים חדשים כטיוטה לפי pages.json בריפו, וממיר עמודי אלמנטור קיימים ל-HTML עם גיבוי כתבנית. כל push מתעדכן באתר, בלי FTP.
- * Version:     1.14.4
+ * Version:     1.14.5
  * Author:      Orca Tribe
  * Text Domain: orca-landing-pages
  */
@@ -17,7 +17,7 @@ final class Orca_Landing_Pages
     const OPTION      = 'olp_settings';
     const CACHE_PFX   = 'olp_page_';
     const STALE_PFX   = 'olp_stale_';
-    const VERSION = '1.14.4';
+    const VERSION = '1.14.5';
     const FOOTER_MAX_CHARS = 1500; // a footer is a few lines; a legal document is thousands of characters
     const PAGE_CACHE_SECONDS = 60;
     const GEN_OPTION  = 'olp_cache_generation';
@@ -70,6 +70,9 @@ final class Orca_Landing_Pages
         add_action('wp_head', [__CLASS__, 'site_css'], 100);
         add_filter('rank_math/frontend/robots', [__CLASS__, 'noindex_rank_math'], 99);
         add_filter('wp_robots', [__CLASS__, 'noindex_wp_robots'], 99);
+        add_filter('wpseo_robots_array', [__CLASS__, 'hidden_yoast_robots'], 99);
+        add_filter('wpseo_exclude_from_sitemap_by_post_ids', [__CLASS__, 'hidden_sitemap_exclude'], 99);
+        add_action('template_redirect', [__CLASS__, 'hidden_robots_header'], 1);
         add_filter('template_include', [__CLASS__, 'blog_template'], 99);
     }
 
@@ -262,6 +265,10 @@ final class Orca_Landing_Pages
                 update_post_meta($post_id, '_elementor_version', ELEMENTOR_VERSION);
             }
             update_post_meta($post_id, '_olp_created_from', (string) $entry['template'] . '@' . self::git_ref());
+            if (!empty($entry['noindex'])) {
+                // 28/11/2026: thank-you and internal pages are born hidden from search (see hide_page_from_search).
+                self::hide_page_from_search((int) $post_id);
+            }
             $log[] = $slug . ': created draft #' . $post_id;
         }
         update_option('olp_last_sync', gmdate('c') . ' ' . implode('; ', $log), false);
@@ -1130,6 +1137,129 @@ final class Orca_Landing_Pages
         return $robots;
     }
 
+    /* ---------- thank-you / internal pages hidden from search (28/11/2026) ---------- */
+
+    /**
+     * sites.json per site: "hide_from_search": [ids]  -> noindex, nofollow, out of the sitemap, page stays live.
+     *                      "unpublish": [ids]         -> page back to draft (not deleted, not trashed).
+     * pages.json entry "noindex": true -> the page is created hidden.
+     * Why: on influence-club the buyers' thank-you page (with the paying members' WhatsApp group link) and the
+     * webinar thank-you pages were indexed by Google, so anyone could reach the groups from a search.
+     * Hidden = Yoast + Rank Math meta written on the page AND front-end filters (works even if the meta is
+     * reset), plus an X-Robots-Tag header. The front page is never touched.
+     */
+    public static function hide_page_from_search(int $id): void
+    {
+        if ($id <= 0) { return; }
+        update_post_meta($id, '_olp_hide_search', '1');
+        update_post_meta($id, '_yoast_wpseo_meta-robots-noindex', '1');
+        update_post_meta($id, '_yoast_wpseo_meta-robots-nofollow', '1');
+        update_post_meta($id, 'rank_math_robots', ['noindex', 'nofollow']);
+        self::yoast_indexable_set($id, ['is_robots_noindex' => true, 'is_robots_nofollow' => true]);
+    }
+
+    private static function yoast_indexable_set(int $id, array $fields): void
+    {
+        if (!function_exists('YoastSEO') || !class_exists('\\Yoast\\WP\\SEO\\Repositories\\Indexable_Repository')) { return; }
+        try {
+            $repo = YoastSEO()->classes->get('\\Yoast\\WP\\SEO\\Repositories\\Indexable_Repository');
+            $ix   = $repo->find_by_id_and_type($id, 'post', false);
+            if ($ix) {
+                foreach ($fields as $k => $v) { $ix->{$k} = $v; }
+                $ix->save();
+            }
+        } catch (\Throwable $e) {
+            // the meta above is what Yoast rebuilds from; the filters below cover the rest
+        }
+    }
+
+    private static $hidden_cache = null;
+
+    private static function hidden_ids(): array
+    {
+        if (self::$hidden_cache !== null) { return self::$hidden_cache; }
+        $ids = get_option('olp_hide_search');
+        $ids = is_array($ids) ? array_map('intval', $ids) : [];
+        global $wpdb;
+        $meta = $wpdb->get_col("SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_olp_hide_search' AND meta_value = '1'");
+        return self::$hidden_cache = array_values(array_unique(array_filter(array_merge($ids, array_map('intval', (array) $meta)))));
+    }
+
+    private static function is_hidden_page(): bool
+    {
+        if (!is_singular()) { return false; }
+        $id = (int) get_queried_object_id();
+        if ($id <= 0 || $id === (int) get_option('page_on_front')) { return false; }
+        return in_array($id, self::hidden_ids(), true);
+    }
+
+    public static function hidden_yoast_robots($robots)
+    {
+        if (!self::is_hidden_page()) { return $robots; }
+        $robots = is_array($robots) ? $robots : [];
+        $robots['index']  = 'noindex';
+        $robots['follow'] = 'nofollow';
+        return $robots;
+    }
+
+    public static function hidden_sitemap_exclude($ids)
+    {
+        $front = (int) get_option('page_on_front');
+        return array_values(array_unique(array_merge(array_map('intval', (array) $ids), array_diff(self::hidden_ids(), [$front]))));
+    }
+
+    public static function hidden_robots_header(): void
+    {
+        if (self::is_hidden_page() && !headers_sent()) {
+            header('X-Robots-Tag: noindex, nofollow', true);
+        }
+    }
+
+    public static function sync_search_visibility(): array
+    {
+        $raw   = self::fetch_repo_file('sites.json');
+        $sites = $raw !== '' ? json_decode($raw, true) : null;
+        $site  = is_array($sites) ? ($sites[self::site_host()] ?? []) : [];
+        $front = (int) get_option('page_on_front');
+        $log   = [];
+        $hide  = array_values(array_diff(array_filter(array_map('intval', (array) ($site['hide_from_search'] ?? []))), [$front]));
+        if ($hide) { update_option('olp_hide_search', $hide, false); } else { delete_option('olp_hide_search'); }
+        foreach ($hide as $id) {
+            if (!get_post($id)) { $log[] = $id . ': missing'; continue; }
+            self::hide_page_from_search($id);
+            self::purge_page_cache_plugins($id);
+            $log[] = $id . ': hidden';
+        }
+        $down = array_values(array_diff(array_filter(array_map('intval', (array) ($site['unpublish'] ?? []))), [$front]));
+        foreach ($down as $id) {
+            $post = get_post($id);
+            if (!$post || $post->post_type !== 'page') { $log[] = $id . ': not a page'; continue; }
+            if ($post->post_status !== 'publish') { $log[] = $id . ': already ' . $post->post_status; continue; }
+            if (!get_post_meta($id, '_olp_prev_status', true)) { add_post_meta($id, '_olp_prev_status', $post->post_status, true); }
+            self::hide_page_from_search($id);
+            // as an administrator with kses off, so the saved content is byte-for-byte what was there (lesson 26/10/2026)
+            $admins = get_users(['role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'fields' => 'ID']);
+            if (!$admins) { $log[] = $id . ': no administrator, left published'; continue; }
+            $prev = get_current_user_id();
+            wp_set_current_user((int) $admins[0]);
+            kses_remove_filters();
+            try {
+                $r = wp_update_post(['ID' => $id, 'post_status' => 'draft'], true);
+            } finally {
+                wp_set_current_user($prev);
+            }
+            clean_post_cache($id);
+            self::purge_page_cache_plugins($id);
+            $log[] = $id . (is_wp_error($r) ? ': draft failed ' . $r->get_error_message() : ': draft');
+        }
+        if (class_exists('WPSEO_Sitemaps_Cache') && method_exists('WPSEO_Sitemaps_Cache', 'clear')) {
+            \WPSEO_Sitemaps_Cache::clear();
+            $log[] = 'yoast sitemap cache cleared';
+        }
+        update_option('olp_search_visibility_log', gmdate('c') . ' ' . implode('; ', $log), false);
+        return $log;
+    }
+
     /** Per-site CSS from sites.json "site_css" (layout fixes only; no copy). Remove the key to undo. */
     public static function site_css(): void
     {
@@ -1797,6 +1927,7 @@ final class Orca_Landing_Pages
         self::step('sync_conversions', [__CLASS__, 'sync_conversions']);
         self::step('sync_privacy_link', [__CLASS__, 'sync_privacy_link']);
         self::step('sync_cookie_banner', [__CLASS__, 'sync_cookie_banner']);
+        self::step('sync_search_visibility', [__CLASS__, 'sync_search_visibility']);
         self::step('sync_blog', [__CLASS__, 'sync_blog']);
         update_option('olp_last_errors', self::$step_errors ? gmdate('c') . ' ' . implode(' | ', self::$step_errors) : '', false);
 
@@ -1848,6 +1979,27 @@ final class Orca_Landing_Pages
                 $backup = get_post_meta($pid, '_olp_footer_backup', true);
                 return new WP_REST_Response(['ok' => true, 'page' => $pid, 'top_level' => $rows, 'backup_runs' => is_array($backup) ? count($backup) : 0,
                     'element_cache_meta' => get_post_meta($pid, '_elementor_element_cache', true) ? 'present' : 'absent'], 200);
+            },
+        ]);
+        register_rest_route('olp/v1', '/visibility', [
+            'methods'             => ['GET'],
+            'permission_callback' => '__return_true',
+            'callback'            => static function (WP_REST_Request $req) {
+                $s      = self::settings();
+                $secret = (string) $s['webhook_secret'];
+                $given  = (string) ($req->get_header('x-olp-secret') ?: $req->get_param('secret'));
+                if ($secret === '' || !hash_equals($secret, $given)) {
+                    return new WP_REST_Response(['ok' => false, 'error' => 'bad secret'], 403);
+                }
+                $out = [];
+                foreach (array_filter(array_map('intval', explode(',', (string) $req->get_param('page')))) as $id) {
+                    $p = get_post($id);
+                    $out[$id] = $p ? ['slug' => $p->post_name, 'status' => $p->post_status,
+                        'yoast_noindex' => get_post_meta($id, '_yoast_wpseo_meta-robots-noindex', true),
+                        'yoast_nofollow' => get_post_meta($id, '_yoast_wpseo_meta-robots-nofollow', true),
+                        'olp_hidden' => in_array($id, self::hidden_ids(), true), 'prev_status' => get_post_meta($id, '_olp_prev_status', true)] : null;
+                }
+                return new WP_REST_Response(['ok' => true, 'pages' => $out, 'log' => get_option('olp_search_visibility_log')], 200);
             },
         ]);
         register_rest_route('olp/v1', '/replace', [

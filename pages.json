@@ -11,7 +11,8 @@
     "name": "mashpian-cancel-thanks",
     "slug": "cancel-thanks",
     "title": "משפיען בדיגיטל – תודה על בקשת הביטול",
-    "template": "templates/mashpian-cancel-thanks.json"
+    "template": "templates/mashpian-cancel-thanks.json",
+    "noindex": true
   },
   {
     "site": "influence-club.co.il",
@@ -39,7 +40,8 @@
     "name": "mashpian-purchase-thanks",
     "slug": "purchase-thanks",
     "title": "משפיען בדיגיטל – תודה על הרכישה",
-    "template": "templates/mashpian-purchase-thanks.json"
+    "template": "templates/mashpian-purchase-thanks.json",
+    "noindex": true
   },
   {
     "site": "rachel-pottery.co.il",
@@ -95,7 +97,8 @@
     "name": "grip-challenge-thanks",
     "slug": "6-week-challenge-thanks",
     "title": "גריפ – תודה, אתגר 6 השבועות",
-    "template": "templates/grip-challenge-thanks.json"
+    "template": "templates/grip-challenge-thanks.json",
+    "noindex": true
   },
   {
     "site": "yedidya-ankri.com",

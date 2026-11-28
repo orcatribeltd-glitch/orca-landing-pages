@@ -8,7 +8,20 @@
         "אורקה טרייב בע״מ"
       ],
       "append_to_pages_created_from_repo": true
-    }
+    },
+    "hide_from_search": [
+      603,
+      79,
+      327,
+      380,
+      561,
+      412
+    ],
+    "unpublish": [
+      425,
+      308,
+      448
+    ]
   },
   "orcatribe.co.il": {
     "convert": [
