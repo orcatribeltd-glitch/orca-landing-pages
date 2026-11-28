@@ -3,7 +3,7 @@
  * Plugin Name: Orca Landing Pages (GitHub)
  * Plugin URI:  https://github.com/orcatribeltd-glitch/orca-landing-pages
  * Description: מציג דפי נחיתה ישירות מריפו GitHub ([landing_page name="…"]), ויוצר עמודים חדשים כטיוטה לפי pages.json בריפו, וממיר עמודי אלמנטור קיימים ל-HTML עם גיבוי כתבנית. כל push מתעדכן באתר, בלי FTP.
- * Version:     1.14.5
+ * Version:     1.14.6
  * Author:      Orca Tribe
  * Text Domain: orca-landing-pages
  */
@@ -17,7 +17,7 @@ final class Orca_Landing_Pages
     const OPTION      = 'olp_settings';
     const CACHE_PFX   = 'olp_page_';
     const STALE_PFX   = 'olp_stale_';
-    const VERSION = '1.14.5';
+    const VERSION = '1.14.6';
     const FOOTER_MAX_CHARS = 1500; // a footer is a few lines; a legal document is thousands of characters
     const PAGE_CACHE_SECONDS = 60;
     const GEN_OPTION  = 'olp_cache_generation';
@@ -74,6 +74,7 @@ final class Orca_Landing_Pages
         add_filter('wpseo_exclude_from_sitemap_by_post_ids', [__CLASS__, 'hidden_sitemap_exclude'], 99);
         add_action('template_redirect', [__CLASS__, 'hidden_robots_header'], 1);
         add_filter('template_include', [__CLASS__, 'blog_template'], 99);
+        add_action('init', [__CLASS__, 'serve_google_verification'], 0);
     }
 
     /* ---------- self-update from the repo ---------- */
@@ -1260,6 +1261,47 @@ final class Orca_Landing_Pages
         return $log;
     }
 
+    /* ---------- Google Search Console verification file (28/11/2026) ---------- */
+
+    const GSV_OPTION = 'olp_google_verification';
+
+    /**
+     * sites.json per site: "google_verification": ["google0123456789abcdef.html"]
+     * The plugin answers /<name> with exactly "google-site-verification: <name>" (200, text/html), no theme, no sitemap.
+     * The content is derived from the name, so nothing free-form can be served. We have no FTP or wp-admin,
+     * so this is how Search Console ownership is proven. KEEP IT FOREVER: if the file goes, the verification drops.
+     * A failed sites.json fetch never removes it; only a valid sites.json without the key does.
+     */
+    public static function sync_google_verification(): array
+    {
+        $raw   = self::fetch_repo_file('sites.json');
+        $sites = $raw !== '' ? json_decode($raw, true) : null;
+        if (!is_array($sites)) { return ['sites.json unavailable, kept']; }
+        $site  = is_array($sites[self::site_host()] ?? null) ? $sites[self::site_host()] : [];
+        $names = array_values(array_unique(array_filter(array_map('strval', (array) ($site['google_verification'] ?? [])), static function ($n) {
+            return (bool) preg_match('/^google[0-9a-f]{16}\.html$/', $n);
+        })));
+        if ($names) { update_option(self::GSV_OPTION, $names, true); } else { delete_option(self::GSV_OPTION); }
+        return $names;
+    }
+
+    public static function serve_google_verification(): void
+    {
+        $names = get_option(self::GSV_OPTION);
+        if (!is_array($names) || !$names || empty($_SERVER['REQUEST_URI'])) { return; }
+        $path = (string) wp_parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $base = rtrim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
+        foreach ($names as $n) {
+            if ($path === $base . '/' . $n && preg_match('/^google[0-9a-f]{16}\.html$/', $n)) {
+                status_header(200);
+                nocache_headers();
+                header('Content-Type: text/html; charset=UTF-8', true);
+                echo 'google-site-verification: ' . $n;
+                exit;
+            }
+        }
+    }
+
     /** Per-site CSS from sites.json "site_css" (layout fixes only; no copy). Remove the key to undo. */
     public static function site_css(): void
     {
@@ -1929,6 +1971,7 @@ final class Orca_Landing_Pages
         self::step('sync_cookie_banner', [__CLASS__, 'sync_cookie_banner']);
         self::step('sync_search_visibility', [__CLASS__, 'sync_search_visibility']);
         self::step('sync_blog', [__CLASS__, 'sync_blog']);
+        self::step('sync_google_verification', [__CLASS__, 'sync_google_verification']);
         update_option('olp_last_errors', self::$step_errors ? gmdate('c') . ' ' . implode(' | ', self::$step_errors) : '', false);
 
         // Best effort cleanup of DB-stored transients from earlier generations.
