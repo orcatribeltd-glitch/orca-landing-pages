@@ -1,141 +1,139 @@
 {
- "version": "0.4",
- "title": "אורקה טרייב – פרימיום לחברות",
- "type": "page",
- "page_settings": {
-  "template": "elementor_canvas",
-  "background_background": "classic",
-  "background_color": "#001b3f"
- },
- "content": [
-  {
-   "id": "b7e10a01",
-   "elType": "container",
-   "isInner": false,
-   "settings": {
-    "content_width": "full",
-    "flex_direction": "column",
-    "padding": {
-     "unit": "px",
-     "top": "0",
-     "right": "0",
-     "bottom": "0",
-     "left": "0",
-     "isLinked": true
-    }
-   },
-   "elements": [
-    {
-     "id": "b7e10a02",
-     "elType": "widget",
-     "widgetType": "shortcode",
-     "elements": [],
-     "settings": {
-      "shortcode": "[landing_page name=\"orca-premium\"]"
-     }
-    }
-   ]
+  "version": "0.4",
+  "title": "אורקה טרייב – פרימיום לחברות",
+  "type": "page",
+  "page_settings": {
+    "template": "elementor_canvas",
+    "background_background": "classic",
+    "background_color": "#001b3f"
   },
-  {
-   "id": "b7e10a03",
-   "elType": "container",
-   "isInner": false,
-   "settings": {
-    "content_width": "full",
-    "padding": {
-     "unit": "px",
-     "top": "0",
-     "right": "0",
-     "bottom": "0",
-     "left": "0",
-     "isLinked": true
-    }
-   },
-   "elements": [
+  "content": [
     {
-     "id": "b7e10a04",
-     "elType": "widget",
-     "widgetType": "form",
-     "elements": [],
-     "settings": {
-      "form_name": "פרימיום לחברות - פגישת ייעוץ",
-      "form_fields": [
-       {
-        "_id": "full_name",
-        "custom_id": "full_name",
-        "field_type": "text",
-        "field_label": "שם מלא",
-        "placeholder": "",
-        "required": "true",
-        "width": "50"
-       },
-       {
-        "_id": "phone",
-        "custom_id": "phone",
-        "field_type": "tel",
-        "field_label": "טלפון",
-        "placeholder": "",
-        "required": "true",
-        "width": "50"
-       },
-       {
-        "_id": "company",
-        "custom_id": "company",
-        "field_type": "text",
-        "field_label": "שם החברה",
-        "placeholder": "",
-        "required": "",
-        "width": "50"
-       },
-       {
-        "_id": "role",
-        "custom_id": "role",
-        "field_type": "text",
-        "field_label": "תפקיד",
-        "placeholder": "",
-        "required": "",
-        "width": "50"
-       },
-       {
-        "_id": "marketing_consent",
-        "custom_id": "marketing_consent",
-        "field_type": "acceptance",
-        "field_label": "אישור דיוור",
-        "acceptance_text": "אני מאשר/ת לקבל דיוור במייל, ב-SMS או ב-WhatsApp מ״אורקה טרייב בע״מ״, ומודע/ת לכך שאוכל להסיר את עצמי מהרשימה בכל עת. <a href=\"https://www.orcatribe.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/\" target=\"_blank\" rel=\"noopener\">לתקנון ומדיניות הפרטיות</a>",
-        "required": "true",
-        "width": "100"
-       },
-       {
-        "_id": "recaptcha",
-        "custom_id": "recaptcha",
-        "field_type": "recaptcha_v3",
-        "field_label": "",
-        "width": "100",
-        "recaptcha_badge": "inline"
-       }
-      ],
-      "show_labels": "true",
-      "mark_required": "",
-      "label_position": "above",
-      "button_text": "לפגישת ייעוץ ללא עלות",
-      "button_width": "100",
-      "submit_actions": [
-       "email",
-       "redirect"
-      ],
-      "email_to": "orcatribeltd@gmail.com",
-      "email_subject": "ליד חדש מדף הפרימיום לחברות: [field id=\"full_name\"]",
-      "email_content": "[all-fields]",
-      "email_from_name": "אורקה טרייב - דף פרימיום",
-      "redirect_to": "https://www.orcatribe.co.il/ty/",
-      "success_message": "תודה! קיבלנו את הפרטים, ונחזור אליכם בטלפון בהקדם",
-      "required_field_message": "זה שדה חובה",
-      "invalid_message": "משהו לא תקין בפרטים, בדקו ונסו שוב",
-      "error_message": "משהו השתבש בשליחה. נסו שוב בעוד רגע",
-      "custom_messages": "yes"
-     }
+      "id": "b7e10a01",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": true
+        }
+      },
+      "elements": [
+        {
+          "id": "b7e10a02",
+          "elType": "widget",
+          "widgetType": "shortcode",
+          "elements": [],
+          "settings": {
+            "shortcode": "[landing_page name=\"orca-premium\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7e10a03",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "full",
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": true
+        }
+      },
+      "elements": [
+        {
+          "id": "b7e10a04",
+          "elType": "widget",
+          "widgetType": "form",
+          "elements": [],
+          "settings": {
+            "form_name": "פרימיום לחברות - פגישת ייעוץ",
+            "form_fields": [
+              {
+                "_id": "full_name",
+                "custom_id": "full_name",
+                "field_type": "text",
+                "field_label": "שם מלא",
+                "placeholder": "",
+                "required": "true",
+                "width": "50"
+              },
+              {
+                "_id": "phone",
+                "custom_id": "phone",
+                "field_type": "tel",
+                "field_label": "טלפון",
+                "placeholder": "",
+                "required": "true",
+                "width": "50"
+              },
+              {
+                "_id": "company",
+                "custom_id": "company",
+                "field_type": "text",
+                "field_label": "שם החברה",
+                "placeholder": "",
+                "required": "",
+                "width": "50"
+              },
+              {
+                "_id": "role",
+                "custom_id": "role",
+                "field_type": "text",
+                "field_label": "תפקיד",
+                "placeholder": "",
+                "required": "",
+                "width": "50"
+              },
+              {
+                "_id": "marketing_consent",
+                "custom_id": "marketing_consent",
+                "field_type": "acceptance",
+                "field_label": "אישור דיוור",
+                "acceptance_text": "אני מאשר/ת לקבל דיוור במייל, ב-SMS או ב-WhatsApp מ״אורקה טרייב בע״מ״, ומודע/ת לכך שאוכל להסיר את עצמי מהרשימה בכל עת. <a href=\"https://www.orcatribe.co.il/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/\" target=\"_blank\" rel=\"noopener\">לתקנון ומדיניות הפרטיות</a>",
+                "required": "true",
+                "width": "100"
+              },
+              {
+                "_id": "recaptcha",
+                "custom_id": "recaptcha",
+                "field_type": "recaptcha_v3",
+                "field_label": "",
+                "width": "100",
+                "recaptcha_badge": "inline"
+              }
+            ],
+            "show_labels": "true",
+            "mark_required": "",
+            "label_position": "above",
+            "button_text": "לפגישת ייעוץ ללא עלות",
+            "button_width": "100",
+            "submit_actions": [
+              "redirect",
+              "webhook"
+            ],
+            "redirect_to": "https://www.orcatribe.co.il/ty/",
+            "success_message": "תודה! קיבלנו את הפרטים, ונחזור אליכם בטלפון בהקדם",
+            "required_field_message": "זה שדה חובה",
+            "invalid_message": "משהו לא תקין בפרטים, בדקו ונסו שוב",
+            "error_message": "משהו השתבש בשליחה. נסו שוב בעוד רגע",
+            "custom_messages": "yes",
+            "webhooks": "https://hook.eu2.make.com/g74pmurp2d0yfbgdn9udwwjn0rjbvdj9",
+            "webhooks_advanced_data": "yes"
+          }
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
