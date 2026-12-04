@@ -127,5 +127,13 @@
     "slug": "social-testi",
     "title": "עבודות בסושיאל – אורקה טרייב",
     "template": "templates/social-testi.json"
+  },
+  {
+    "site": "orcatribe.co.il",
+    "name": "orca-premium",
+    "slug": "premium",
+    "title": "אורקה טרייב – מיתוג ושיווק לחברות",
+    "template": "templates/orca-premium.json",
+    "noindex": true
   }
 ]
