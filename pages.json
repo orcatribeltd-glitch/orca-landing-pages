@@ -131,7 +131,7 @@
   {
     "site": "orcatribe.co.il",
     "name": "orca-premium",
-    "slug": "premium",
+    "slug": "topbiz",
     "title": "אורקה טרייב – מיתוג ושיווק לחברות",
     "template": "templates/orca-premium.json",
     "noindex": true
