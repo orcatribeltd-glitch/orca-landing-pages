@@ -50,7 +50,11 @@ body{margin:0;background:#001b3f}
 /* Elementor form dressed as the design's form */
 .opr-form{margin-top:28px;text-align:right}
 .opr-form .elementor-form-fields-wrapper{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0!important}
-.opr-form .elementor-field-group{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:8px}
+.opr-form .elementor-field-group{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:8px}
+/* live site: Elementor gives the input flex-basis 100% inside a wrapping row; in a column that pushed it beside the label */
+.opr-form .elementor-field-group input.elementor-field-textual{flex:none!important;width:100%!important}
+.opr-form .elementor-field-type-acceptance>.elementor-field-label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opr-form .elementor-field-type-recaptcha_v3{visibility:hidden;height:0!important;overflow:hidden;margin:0!important;padding:0!important}
 .opr-form .elementor-field-type-acceptance,.opr-form .elementor-field-type-submit,.opr-form .elementor-field-type-recaptcha_v3{grid-column:1/-1}
 .opr-form .elementor-field-label{font-family:"Heebo",system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;color:#d9dee8!important;padding:0!important;margin:0!important;text-align:right}
 .opr-form input.elementor-field-textual{height:52px!important;min-height:52px;padding:0 16px!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.04)!important;color:#fff!important;font-family:"Heebo",system-ui,sans-serif!important;font-size:16px!important;outline:none;box-shadow:none!important;text-align:right}
@@ -61,8 +65,8 @@ body{margin:0;background:#001b3f}
 .opr-form .elementor-field-option label{font-size:13px!important;line-height:1.55;color:#8a93a8!important;font-weight:400!important;cursor:pointer}
 .opr-form .elementor-field-option input{margin:3px 0 0!important;width:16px;height:16px;accent-color:#32e9da;flex-shrink:0}
 .opr-form .elementor-field-option a{color:#32e9da!important}
-.opr-form .elementor-field-type-submit{justify-content:center;align-items:center;margin-top:6px!important}
-.opr-form button[type=submit]{width:auto!important;display:inline-flex!important;align-items:center;justify-content:center;gap:12px;height:58px!important;padding:0 36px!important;border:none!important;border-radius:999px!important;background:#e50088!important;color:#fff!important;font-family:"Heebo",system-ui,sans-serif!important;font-weight:700!important;font-size:17px!important;cursor:pointer;box-shadow:-6px 6px 0 -1px #0a1f3d,-6px 6px 0 0 #32e9da,0 0 24px rgba(229,0,136,.3)!important;transition:box-shadow 160ms cubic-bezier(.22,.8,.28,1),transform 120ms cubic-bezier(.22,.8,.28,1)}
+.opr-form .elementor-field-type-submit{flex-direction:row!important;justify-content:center!important;align-items:center;margin-top:6px!important}
+.opr-form button[type=submit]{flex:none!important;width:auto!important;display:inline-flex!important;align-items:center;justify-content:center;gap:12px;height:58px!important;padding:0 36px!important;border:none!important;border-radius:999px!important;background:#e50088!important;color:#fff!important;font-family:"Heebo",system-ui,sans-serif!important;font-weight:700!important;font-size:17px!important;cursor:pointer;box-shadow:-6px 6px 0 -1px #0a1f3d,-6px 6px 0 0 #32e9da,0 0 24px rgba(229,0,136,.3)!important;transition:box-shadow 160ms cubic-bezier(.22,.8,.28,1),transform 120ms cubic-bezier(.22,.8,.28,1)}
 .opr-form button[type=submit]:hover{box-shadow:-2px 2px 0 -1px #0a1f3d,-2px 2px 0 0 #32e9da,0 0 12px rgba(229,0,136,.5),0 0 48px rgba(229,0,136,.35)!important}
 .opr-form button[type=submit]:active{transform:scale(.98)}
 @media (max-width:420px){.opr-form button[type=submit]{width:100%!important;padding:0 18px!important;font-size:16px!important;white-space:nowrap}}
