@@ -619,7 +619,7 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
     zoom.hidden = false;
     root.inert = true;
     document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(function () { zoom.classList.add('is-in'); });
+    void zoom.offsetWidth; zoom.classList.add('is-in'); // reflow, then fade in (no animation-frame dependency)
     zoom.querySelector('.opr-zoom__close').focus();
   }
   function close() {
