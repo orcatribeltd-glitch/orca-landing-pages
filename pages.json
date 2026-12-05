@@ -135,5 +135,13 @@
     "title": "אורקה טרייב – מיתוג ושיווק לחברות",
     "template": "templates/orca-premium.json",
     "noindex": true
+  },
+  {
+    "site": "orcatribe.co.il",
+    "name": "orca-thanks-topbiz",
+    "slug": "ty-topbiz",
+    "title": "קיבלנו את הפרטים שלך – אורקה טרייב",
+    "template": "templates/orca-thanks-topbiz.json",
+    "noindex": true
   }
 ]
