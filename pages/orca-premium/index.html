@@ -199,6 +199,14 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
 @media (max-width:540px){.opr .ot-tick__item{font-size:17px}.opr .ot-tick__item svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.opr .ot-tick__track{animation:none!important}}
 .opr .ot-tick+p{margin-top:clamp(40px,5vw,56px)!important}
+/* stats cards load-in (05/12/2026): bars race to their length with a glowing spark at the leading edge, numbers count up */
+.opr .ot-fill{position:relative}
+.opr .ot-fill::after{content:"";position:absolute;left:-6px;top:50%;width:18px;height:18px;translate:0 -50%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.85) 25%,transparent 70%);opacity:0;pointer-events:none}
+.opr .ot-fill.is-run::after{animation:otSpark 1.3s ease-out var(--d,0ms) both}
+@keyframes otSpark{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.opr .ot-num{font-variant-numeric:tabular-nums;display:inline-block}
+.opr .ot-num.is-pop{animation:otPop 420ms cubic-bezier(.22,.8,.28,1)}
+@keyframes otPop{0%{scale:1}40%{scale:1.16}100%{scale:1}}
 /* "תוצאות מהשטח" heading (05/12/2026): giant cyan outline word, pink glowing word overlapping its foot, diamond rule under it */
 .opr .ot-rh{margin-top:clamp(64px,8vw,96px);display:flex;flex-direction:column;align-items:center}
 .opr .ot-rh__t{margin:0!important;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:900}
@@ -425,6 +433,48 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
   });
   document.addEventListener('change', function (e) {
     if (inScope(e.target) && e.target.matches('input[name="form_fields[marketing_consent]"]') && e.target.checked) setErr(e.target.closest('.elementor-field-group'), '');
+  });
+})();
+(function () {
+  // Stats cards (Jonathan, 05/12/2026): when a case study scrolls into view, its bars load fast and the numbers race up with them
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var heads = [].filter.call(document.querySelectorAll('#opr div'), function (d) { return /^ביצועים ב/.test(d.textContent) && !d.children.length; });
+  var DUR = 1300, ease = function (t) { return 1 - Math.pow(1 - t, 4); };
+  heads.forEach(function (head) {
+    var card = head.parentElement, rows = [];
+    [].forEach.call(card.children, function (row) {
+      var num = row.querySelector('span[dir="ltr"]'), track = row.children[1], fill = track && track.firstElementChild;
+      if (!num || !fill) return;
+      var m = num.textContent.trim().match(/^(\+?)([\d,]*\.?\d+)([KM]?)$/); if (!m) return;
+      var raw = m[2], dec = (raw.split('.')[1] || '').length;
+      rows.push({ num: num, fill: fill, final: num.textContent, w: fill.style.width || '100%', pre: m[1], suf: m[3], dec: dec, comma: raw.indexOf(',') > -1, val: parseFloat(raw.replace(/,/g, '')) });
+    });
+    if (!rows.length) return;
+    rows.forEach(function (r) {
+      r.num.classList.add('ot-num'); r.num.style.minWidth = r.num.offsetWidth + 'px'; r.num.style.textAlign = 'left';
+      r.fill.classList.add('ot-fill'); r.fill.style.width = '0%';
+      r.num.textContent = r.pre + (0).toFixed(r.dec) + r.suf;
+    });
+    function fmt(r, v) {
+      var t = r.dec ? v.toFixed(r.dec) : String(Math.round(v));
+      if (r.comma) t = Number(t).toLocaleString('en-US', { minimumFractionDigits: r.dec, maximumFractionDigits: r.dec });
+      return r.pre + t + r.suf;
+    }
+    function run() {
+      rows.forEach(function (r, k) {
+        var delay = k * 160; r.fill.style.setProperty('--d', delay + 'ms'); r.fill.classList.add('is-run');
+        r.fill.animate([{ width: '0%' }, { width: r.w }], { duration: DUR, delay: delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+        var t0 = performance.now() + delay;
+        (function tick(now) {
+          var t = Math.min(1, Math.max(0, (now - t0) / DUR));
+          r.num.textContent = t >= 1 ? r.final : fmt(r, r.val * ease(t));
+          if (t < 1) requestAnimationFrame(tick);
+          else { r.fill.style.width = r.w; r.num.classList.add('is-pop'); }
+        })(performance.now());
+      });
+    }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .45 });
+    io.observe(card);
   });
 })();
 (function () {
