@@ -1,10 +1,12 @@
 ---
 name: landing-page-builder
-description: "Use when building or redesigning a landing page, sales page, lead-capture page, registration page or a client website section for Jonathan — 'דף נחיתה', 'דף מכירה', 'תבנה לי דף', 'עצב לי אתר', 'build a landing page', 'create a sales page'. Also use when Jonathan names a style profile by code name ('סגנון רחל בסוק', 'דף עדין ואומנותי', 'סגנון משפיען', 'דף כהה ויוקרתי'), or asks what his style is on a specific design decision — shadows, corners, fonts, icons, animation, cards, buttons. Also use when pushing a page to the orca-landing-pages repo or debugging why a change is not showing on the live site."
+description: "Use when building or redesigning a landing page, sales page, lead-capture page, registration page or a client website section for Jonathan — 'דף נחיתה', 'דף מכירה', 'תבנה לי דף', 'עצב לי אתר', 'build a landing page', 'create a sales page'. Also use when Jonathan names a style profile by code name ('סגנון רחל בסוק', 'דף עדין ואומנותי', 'סגנון משפיען', 'דף כהה ויוקרתי', 'סגנון topbiz', 'דף פרימיום של אורקה', 'כמו הדף לחברות'), or asks what his style is on a specific design decision — shadows, corners, fonts, icons, animation, cards, buttons. Also use when pushing a page to the orca-landing-pages repo or debugging why a change is not showing on the live site."
 metadata:
-  version: 4.0.0
-  updated: 2026-09-23
+  version: 4.1.0
+  updated: 2026-12-06
 ---
+
+> **שער הסקיל (01/11/2026, יהונתן: "לכל תחום יש את הסקיל שלו"):** כל טקסט עברי שנכתב כאן עובר גם `hebrew-copy-filter`, שמופעלים בכלי Skill באותה תשובה, לא מהזיכרון. הסקילים לכל תחום: הטבלה "שער הסקיל" במפת מסמכי הקופי באובסידיאן. סקיל שהופעל לפני דחיסת שיחה נחשב לא טעון. מסירה נגמרת בשורת הוכחה "הורץ: [סקילים] · נקראו: [מסמכים]", והוק בודק שהיא אמיתית.
 
 # Landing Page Builder
 
@@ -24,6 +26,8 @@ metadata:
 |---|---|---|
 | **דף עדין ואומנותי · סגנון רחל בסוק** | עסק של אדם אחד, עבודת יד, מקומי, חם. קדרות, אפייה, טיפול, סטודיו, סדנאות | `references/profiles/rachel-artisan.md` |
 | **דף כהה ויוקרתי · סגנון משפיען** | מוצר דיגיטלי, קורס, פורטל, שירות פרימיום. קהל קר שמגיע מקמפיין | `references/profiles/dark-premium.md` |
+| **סגנון אורקה DNA** | **רק לאורקה עצמה** — האתר, דפי נחיתה ומודעות של הסוכנות. לעולם לא ללקוח | `references/profiles/orca-dna.md` |
+| **סגנון topbiz · דף פרימיום של אורקה** | **רק לאורקה עצמה**: דף שמוכר שירות פרימיום (חברות, ויראלי, מותג) לקהל קר. הרחבה של DNA עם הוכחות, עומק ותנועה. אושר 06/12/2026 | `references/profiles/orca-premium-topbiz.md` |
 
 יהונתן קורא לפרופיל בשמו. "תבנה לי דף עדין ואומנותי סגנון רחל בסוק" = קרא את הקובץ ועבוד לפיו, בלי לשאול על צבעים ופונטים.
 
@@ -57,11 +61,13 @@ B2B, קליניקה, מסחר אלקטרוני, בעל מקצוע. יש שתי �
 
 ## תהליך בניית דף
 
+0. **שאלת השיטה (מ-15/10/2026, חובה):** לפני הכל שואלים את יהונתן שאלה אחת: (1) השיטה שלו, (2) השיטה שלו + ליטוש אמיל, (3) רק אמיל. ב-(1) וב-(2) ממשיכים לשלבים שלמטה. ב-(3) בונים לפי `emil-design-eng`, `apple-design` ו-`impeccable`, בלי פרופיל, ושומרים עברית, הסבר בריחוף, טלפון ושער UX.
 1. **פרופיל** — בחר או קבל מיהונתן. בלי פרופיל אין עיצוב.
 2. **שיטה, שלבים 1 עד 4** — אילוצים, חומרי גלם, אופי, פעולת המרה, זהות. `references/method.md`
 3. **בנייה** — HTML מלא. יהונתן מעצב הרבה מהדפים בקלוד דיזיין; שלבים 1 עד 4 הם הבריף שנמסר לשם.
 4. **תצוגה מקדימה לפני push** — Artifact או שרת מקומי. סבבי תיקון קורים כאן, לא באתר החי.
 5. **רשימת הבדיקה** שבסוף `method.md`. עוברים עליה לפני מסירה, תמיד.
+5א. **שכבת ליטוש (רק אם בחר באפשרות 2)** — אחרי שהדף בנוי לפי הפרופיל: `impeccable` עם `polish` או `critique` על הדף, ו-`mobile-native` + `break-ui` לבדיקת טלפון ומקרי קצה. הם מציעים, הפרופיל של יהונתן מכריע בכל התנגשות, וקופי שהליד רואה לא משתנה בלי אישור. השיטה: `04 Knowledge/02 Brand & Design/שכבת ליטוש לעיצוב — Impeccable וסקילי אמיל קובלסקי.md`.
 6. **פריסה** — `references/deployment.md`.
 
 ---
@@ -77,6 +83,8 @@ B2B, קליניקה, מסחר אלקטרוני, בעל מקצוע. יש שתי �
 ---
 
 ## מלכודות שכבר שילמנו עליהן
+
+- **אישור דיוור בטופס לידים הוא חובה, לא רשות** (יהונתן, 19/10/2026: ״חובה לאשר דיוור. אסור שזה יהיה רשות״). זו הגדרה משפטית, לא כלי להעלות כמות לידים. לא הופכים אותו לרשות גם כשקמפיין לא מביא לידים או כשסוכן אחר מציע. באלמנטור החובה כפולה: בשדה (`required`) ובבדיקה שבדף, ושתיהן נבדקות באתר החי.
 
 - **שם שדה בטופס אלמנטור**: אסור `date`, `time`, `page_url`, `user_agent`, `remote_ip`, `form_id`, `form_name`. אלמנטור דורס אותם ב-webhook. תאריך מבוקש = `visit_date`.
 - **`_css_classes` נעלם** מקונטיינר שנוצר מתבנית. הדף מצמיד את המחלקה בעצמו.
