@@ -259,6 +259,20 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
 .opr-modal__frame{width:100%;aspect-ratio:9/16;max-height:80vh;border-radius:22px;overflow:hidden;background:#000;border:1px solid #32e9da;box-shadow:0 24px 64px rgba(0,0,0,.55)}
 .opr-modal__box.is-wide .opr-modal__frame{aspect-ratio:16/9}
 .opr-modal__frame iframe{width:100%;height:100%;border:0;display:block;background:#000}
+/* result screenshots open in a lightbox (Jonathan 06/12/2026): framed, not full screen, X to close */
+.opr [data-zoom]{cursor:zoom-in}
+.opr [data-zoom]:focus-visible{outline:2px solid #32e9da;outline-offset:4px}
+.opr-zoom{position:fixed;inset:0;z-index:100000;background:rgba(0,19,46,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;font-family:"Heebo",system-ui,sans-serif;direction:rtl;opacity:0;transition:opacity 180ms ease-out}
+.opr-zoom[hidden]{display:none}
+.opr-zoom.is-in{opacity:1}
+.opr-zoom__box{display:flex;flex-direction:column;gap:12px;max-width:min(92vw,460px);transform:scale(.96);transition:transform 220ms cubic-bezier(.22,.8,.28,1)}
+.opr-zoom.is-in .opr-zoom__box{transform:none}
+.opr-zoom__bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.opr-zoom__cap{font-size:16px;color:#fff;font-weight:700}
+.opr-zoom__close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;flex-shrink:0;padding:0}
+.opr-zoom__close:hover{background:rgba(255,255,255,.14)}
+.opr-zoom__img{display:block;width:auto;max-width:100%;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);border-radius:18px;border:1px solid #32e9da;box-shadow:0 24px 64px rgba(0,0,0,.55);background:#0a1f3d;cursor:zoom-out}
+@media (prefers-reduced-motion:reduce){.opr-zoom,.opr-zoom__box{transition:none}}
 </style>
 </head>
 <body>
@@ -272,6 +286,7 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
 <div class="opr-modal__frame"></div>
 </div>
 </div>
+<div class="opr-zoom" role="dialog" aria-modal="true" aria-labelledby="opr-zoom-cap" hidden><div class="opr-zoom__box"><div class="opr-zoom__bar"><span id="opr-zoom-cap" class="opr-zoom__cap"></span><button type="button" class="opr-zoom__close" aria-label="סגירת התמונה" title="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><img class="opr-zoom__img" alt=""></div></div>
 <div class="opr-quiz" role="dialog" aria-modal="true" aria-labelledby="opr-quiz-title" hidden><div class="opr-quiz__box opr-light"><div class="opr-quiz__bar"><button type="button" class="opr-quiz__back" aria-label="חזרה לשאלה הקודמת" title="חזרה לשאלה הקודמת" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><div class="opr-quiz__dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div><button type="button" class="opr-quiz__close" aria-label="סגירה" title="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><p class="opr-quiz__q" id="opr-quiz-title" aria-live="polite">כמה עובדים יש בחברה?</p><div class="opr-quiz__step"><div class="opr-quiz__opts" role="group" aria-labelledby="opr-quiz-title"><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="employees" data-val="עד 10">עד 10</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="employees" data-val="11 עד 50">11 עד 50</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="employees" data-val="51 עד 200">51 עד 200</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="employees" data-val="יותר מ-200">יותר מ-200</button></div></div><div class="opr-quiz__step" hidden><div class="opr-quiz__opts" role="group" aria-labelledby="opr-quiz-title"><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="role" data-val="בעלים או שותף">בעלים או שותף</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="role" data-val="מנכ״ל">מנכ״ל</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="role" data-val="סמנכ״ל שיווק או מנהל שיווק">סמנכ״ל שיווק או מנהל שיווק</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="role" data-val="תפקיד אחר">תפקיד אחר</button></div></div><div class="opr-quiz__step" hidden><div class="opr-quiz__opts" role="group" aria-labelledby="opr-quiz-title"><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="age" data-val="פחות משנה">פחות משנה</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="age" data-val="1 עד 3 שנים">1 עד 3 שנים</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="age" data-val="4 עד 10 שנים">4 עד 10 שנים</button><button type="button" class="opr-quiz__opt" aria-pressed="false" data-key="age" data-val="יותר מ-10 שנים">יותר מ-10 שנים</button></div></div><div class="opr-quiz__step" hidden><div class="opr-quiz__form"></div></div></div></div>
 <script>
 (function () {
@@ -581,6 +596,46 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
   }, true);
 })();
 
+
+(function () {
+  // result screenshots: click opens the picture framed in the middle of the screen, X / Esc / backdrop closes
+  var root = document.getElementById('opr'), zoom = document.querySelector('.opr-zoom');
+  if (!root || !zoom) return;
+  document.body.appendChild(zoom);
+  var img = zoom.querySelector('.opr-zoom__img'), cap = zoom.querySelector('.opr-zoom__cap'), last = null;
+  root.querySelectorAll('img[src*="result-"]').forEach(function (im) {
+    var card = im.parentElement;
+    card.setAttribute('data-zoom', '');
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', 'הגדלת התמונה: ' + im.alt);
+  });
+  function open(card) {
+    var im = card.querySelector('img');
+    last = card;
+    img.src = im.currentSrc || im.src;
+    img.alt = im.alt;
+    cap.textContent = (im.alt || '').split(':')[0];
+    zoom.hidden = false;
+    root.inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { zoom.classList.add('is-in'); });
+    zoom.querySelector('.opr-zoom__close').focus();
+  }
+  function close() {
+    if (zoom.hidden) return;
+    zoom.classList.remove('is-in');
+    zoom.hidden = true;
+    img.removeAttribute('src');
+    root.inert = false;
+    document.documentElement.style.overflow = '';
+    if (last) last.focus();
+  }
+  root.addEventListener('click', function (ev) { var c = ev.target.closest('[data-zoom]'); if (c) { ev.preventDefault(); open(c); } });
+  root.addEventListener('keydown', function (ev) { var c = ev.target.closest && ev.target.closest('[data-zoom]'); if (c && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); open(c); } });
+  zoom.addEventListener('click', function (ev) { if (ev.target === zoom || ev.target === img || ev.target.closest('.opr-zoom__close')) close(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+})();
 </script>
 </body>
 </html>
