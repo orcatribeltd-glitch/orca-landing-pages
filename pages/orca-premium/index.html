@@ -104,11 +104,14 @@ body{margin:0;background:#001b3f}
 .opr-form .elementor-field-option{min-height:44px}
 .opr-form .elementor-field-option input{width:20px!important;height:20px!important;margin-top:1px!important}
 .opr footer a{display:inline-block;padding-block:12px}
-/* hero video floats (05/12/2026): the design hid them under 540px because their -30..-64px offsets hang off a phone; show them smaller and tucked to the frame edge instead */
+/* hero video floats (05/12/2026): the design hid them under 540px because their -30..-64px offsets hang off a phone; show them, and shrink the video frame so they sit around it in proportion */
 @media (max-width:539px){
-.opr .ot-float{display:block!important;scale:.8}
-.opr .ot-float[style*="left: -"]{left:-14px!important}
-.opr .ot-float[style*="right: -"]{right:-14px!important}
+.opr figure:has(.ot-float){max-width:270px!important;margin-inline:auto!important}
+.opr .ot-float{display:block!important;scale:.85}
+.opr .ot-float[style*="left: -"]{left:-42px!important}
+.opr .ot-float[style*="right: -"]{right:-42px!important}
+.opr .ot-float[style*="opacity: 0.3"][style*="left: -"],.opr .ot-float[style*="opacity: 0.4"][style*="left: -"]{left:-26px!important}
+.opr .ot-float[style*="opacity: 0.3"][style*="right: -"],.opr .ot-float[style*="opacity: 0.4"][style*="right: -"]{right:-26px!important}
 }
 /* lead form, light card (Claude Design, 05/12/2026): soft paper tone, navy text, cyan offset frame, navy button with a pink offset ring */
 .opr #lead-form{background:#e9eef5!important;border:none!important;box-shadow:#001b3f -12px 12px 0 -1px,#32e9da -12px 12px 0 0,rgba(0,0,0,.4) 0 30px 70px!important}
