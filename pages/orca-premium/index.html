@@ -96,6 +96,7 @@ body{margin:0;background:#001b3f}
 .opr [style*="0px -1px, rgb("]{translate:3px 0}
 .opr [style*="letter-spacing"][style*="font-size: 10.5px"],.opr [style*="font-size: 11px"]{font-size:12px!important}
 }
+.opr-form .opr-opt{font-weight:400;opacity:.65}
 /* touch targets */
 /* "watch on TikTok/Instagram" text links: 22px tall, too small to tap */
 .opr a[target="_blank"][style*="inline-flex"][style*="margin-top: 20px"]{min-height:44px;padding-block:10px;margin-top:10px!important}
@@ -248,7 +249,14 @@ body{margin:0;background:#001b3f}
   var root = document.getElementById('opr'); if (!root) return;
   function forms() { return root.querySelectorAll('.opr-form form'); }
   function quiet() { forms().forEach(function (f) { f.noValidate = true; }); }
-  function mobileLabel() { root.querySelectorAll('.opr-form label[for$="-phone"], .opr-form label[for="form-field-phone"]').forEach(function (l) { if (l.textContent.trim() === 'טלפון') l.textContent = 'טלפון נייד'; }); }
+  function mobileLabel() {
+    root.querySelectorAll('.opr-form label[for$="-phone"]').forEach(function (l) { if (l.textContent.trim() === 'טלפון') l.textContent = 'טלפון נייד'; });
+    // optional fields say so (Jonathan, 05/12/2026)
+    root.querySelectorAll('.opr-form label[for$="-company"], .opr-form label[for$="-role"]').forEach(function (l) {
+      if (l.querySelector('.opr-opt')) return;
+      var s = document.createElement('span'); s.className = 'opr-opt'; s.textContent = ' (לא חובה)'; l.appendChild(s);
+    });
+  }
   quiet(); mobileLabel(); window.addEventListener('load', function () { quiet(); mobileLabel(); });
   function setErr(group, msg) {
     if (!group) return;
