@@ -73,7 +73,7 @@
                 "_id": "phone",
                 "custom_id": "phone",
                 "field_type": "tel",
-                "field_label": "טלפון",
+                "field_label": "טלפון נייד",
                 "placeholder": "",
                 "required": "true",
                 "width": "50"

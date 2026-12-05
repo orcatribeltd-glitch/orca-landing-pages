@@ -248,7 +248,8 @@ body{margin:0;background:#001b3f}
   var root = document.getElementById('opr'); if (!root) return;
   function forms() { return root.querySelectorAll('.opr-form form'); }
   function quiet() { forms().forEach(function (f) { f.noValidate = true; }); }
-  quiet(); window.addEventListener('load', quiet);
+  function mobileLabel() { root.querySelectorAll('.opr-form label[for$="-phone"], .opr-form label[for="form-field-phone"]').forEach(function (l) { if (l.textContent.trim() === 'טלפון') l.textContent = 'טלפון נייד'; }); }
+  quiet(); mobileLabel(); window.addEventListener('load', function () { quiet(); mobileLabel(); });
   function setErr(group, msg) {
     if (!group) return;
     var old = group.querySelector('.opr-err'); if (old) old.remove();
@@ -261,7 +262,8 @@ body{margin:0;background:#001b3f}
     var name = q(form, 'full_name'), phone = q(form, 'phone'), ok = q(form, 'marketing_consent');
     var digits = phone ? phone.value.replace(/\D/g, '').replace(/^972/, '0') : '';
     var nErr = name && !name.value.trim() ? 'צריך להקליד שם מלא' : '';
-    var pErr = phone && !phone.value.trim() ? 'צריך להקליד מספר טלפון' : (phone && digits.length !== 10 ? 'צריך להקליד מספר של 10 ספרות, למשל 0541234567' : '');
+    // mobile only (Jonathan, 05/12/2026: "רק נייד") — 10 digits starting with 05
+    var pErr = phone && !phone.value.trim() ? 'צריך להקליד מספר טלפון נייד' : (phone && !/^05\d{8}$/.test(digits) ? 'צריך להקליד מספר נייד של 10 ספרות, למשל 0541234567' : '');
     var cErr = ok && !ok.checked ? 'כדי להמשיך, צריך לסמן את תיבת האישור' : '';
     setErr(name && name.closest('.elementor-field-group'), nErr);
     setErr(phone && phone.closest('.elementor-field-group'), pErr);
