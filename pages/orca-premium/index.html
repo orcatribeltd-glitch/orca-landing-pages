@@ -87,6 +87,15 @@ body{margin:0;background:#001b3f}
 .opr .pr-s17 span[style*="229, 0, 136"]{color:#ff4fb0!important}
 /* verb chain: the connector dashes dangle at line ends on phones */
 @media (max-width:540px){.opr span[aria-hidden="true"][style*="width: 22px; height: 1px"]{display:none!important}}
+/* offset outline frames: on phones a 10-12px offset hangs past the card's left edge and the block reads off-centre; tighten to 6px and pull the card right by half of it */
+@media (max-width:540px){
+.opr [style*="27, 63) -"][style*="0px -1px, rgb(229, 0, 136) -"]{box-shadow:rgb(0,27,63) -6px 6px 0 -1px,rgb(229,0,136) -6px 6px 0 0!important}
+.opr [style*="27, 63) -"][style*="0px -1px, rgb(50, 233, 218) -"]{box-shadow:rgb(0,27,63) -6px 6px 0 -1px,rgb(50,233,218) -6px 6px 0 0!important}
+.opr [style*="19, 46) -"][style*="0px -1px, rgb(229, 0, 136) -"]{box-shadow:rgb(0,19,46) -6px 6px 0 -1px,rgb(229,0,136) -6px 6px 0 0!important}
+.opr [style*="19, 46) -"][style*="0px -1px, rgb(50, 233, 218) -"]{box-shadow:rgb(0,19,46) -6px 6px 0 -1px,rgb(50,233,218) -6px 6px 0 0!important}
+.opr [style*="0px -1px, rgb("]{translate:3px 0}
+.opr [style*="letter-spacing"][style*="font-size: 10.5px"],.opr [style*="font-size: 11px"]{font-size:12px!important}
+}
 /* touch targets */
 .opr-form .elementor-field-option{min-height:44px}
 .opr-form .elementor-field-option input{width:20px!important;height:20px!important;margin-top:1px!important}
