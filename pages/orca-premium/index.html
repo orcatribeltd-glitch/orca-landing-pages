@@ -360,7 +360,7 @@ html.opr-quiz-open{overflow:hidden}
   document.body.appendChild(quiz);
   var cta = document.createElement('button');
   cta.type = 'button'; cta.className = 'opr-quiz-cta'; cta.textContent = 'לפגישת ייעוץ ללא עלות';
-  cta.setAttribute('title', 'כמה שאלות קצרות, ונחזור אליך לקביעת פגישה');
+  cta.setAttribute('title', '3 שאלות קצרות, ואז נחזור אליך לקבוע פגישה');
   var head = card.querySelector(':scope > p'); if (head) head.after(cta); else card.appendChild(cta);
   var Q = ['כמה עובדים יש בחברה?', 'מה התפקיד שלך בחברה?', 'כמה זמן החברה קיימת?', 'איך חוזרים אליך?'];
   var title = quiz.querySelector('#opr-quiz-title'), steps = [].slice.call(quiz.querySelectorAll('.opr-quiz__step'));
