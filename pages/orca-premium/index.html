@@ -165,6 +165,17 @@ html.opr-quiz-open{overflow:hidden}
 /* K6 palette (Jonathan, 05/12/2026): white card with a cyan-to-pink top strip, light grey fields, pink gradient button. Colours only; layout unchanged */
 html .opr #lead-form,html .opr-quiz__box{background:linear-gradient(90deg,#6ee0d8,#8f7fb5 50%,#d42a85) top/100% 14px no-repeat,#fff!important;border:1px solid #4a5468!important;box-shadow:0 30px 70px rgba(0,0,0,.4)!important;translate:none!important}
 html .opr #lead-form{padding-top:calc(clamp(28px,4vw,40px) + 10px)!important}
+/* 3D card (Jonathan, 05/12/2026): the CTA card lifts off the page. A slab edge gives it thickness, coloured light spills under it,
+   the heading and button float above the surface (translateZ), and the card tilts toward the pointer on desktop / breathes gently on touch */
+html .opr #lead-form.opr-light{position:relative;transform-style:preserve-3d;will-change:transform;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 600ms cubic-bezier(.22,.8,.28,1);box-shadow:inset 0 1px 0 #fff,0 1px 0 #e3e7ef,0 2px 0 #d6dbe5,0 3px 0 #c9cfdb,0 4px 0 #bcc3d1,0 5px 0 #afb7c7,0 6px 0 #a2abbd,0 7px 0 #8f99ad,0 10px 6px rgba(0,10,30,.35),0 26px 44px -12px rgba(212,42,133,.55),-34px 18px 70px -24px rgba(110,224,216,.5),0 50px 90px -20px rgba(0,0,0,.7)!important}
+html .opr #lead-form.opr-light::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),transparent 60%);mix-blend-mode:soft-light;opacity:var(--glare,0);transition:opacity 300ms}
+html .opr #lead-form.opr-light>p{transform:translateZ(46px);text-shadow:0 6px 14px rgba(0,27,63,.12)!important}
+html .opr #lead-form.opr-light .opr-quiz-cta{transform:translateZ(70px);box-shadow:0 5px 0 #9c1663,0 6px 0 #7d1150,0 18px 30px -6px rgba(229,0,136,.55)!important;transition:transform 140ms cubic-bezier(.22,.8,.28,1),box-shadow 140ms cubic-bezier(.22,.8,.28,1)}
+html .opr #lead-form.opr-light .opr-quiz-cta:active{transform:translateZ(70px) translateY(4px);box-shadow:0 1px 0 #9c1663,0 2px 0 #7d1150,0 8px 16px -6px rgba(229,0,136,.5)!important}
+@media (hover:hover) and (pointer:fine){html .opr #lead-form.opr-light .opr-quiz-cta:hover{transform:translateZ(70px) translateY(-2px);box-shadow:0 7px 0 #9c1663,0 8px 0 #7d1150,0 24px 38px -6px rgba(229,0,136,.62)!important}}
+@keyframes otCardFloat{0%,100%{transform:perspective(1100px) rotateX(3deg) rotateY(-3deg) translateY(0)}50%{transform:perspective(1100px) rotateX(-2deg) rotateY(3deg) translateY(-6px)}}
+@media (hover:none),(pointer:coarse){html .opr #lead-form.opr-light{animation:otCardFloat 7s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){html .opr #lead-form.opr-light{animation:none;transform:none;transition:none}}
 html .opr-quiz__box{padding-top:32px}
 html .opr-light .opr-form input.elementor-field-textual{background:#f5f6fa!important;border-color:#d8dce6!important}
 html .opr-light .opr-form button[type=submit],html .opr-quiz-cta{background:linear-gradient(90deg,#d42a85,#ec4a9c)!important;color:#fff!important;box-shadow:0 12px 30px rgba(229,0,136,.28)!important}
@@ -187,12 +198,6 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
 @media (max-width:540px){.opr .ot-tick__item{font-size:17px}.opr .ot-tick__item svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.opr .ot-tick__track{animation:none!important}}
 .opr .ot-tick+p{margin-top:clamp(40px,5vw,56px)!important}
-/* ux 05/12: theme hover/focus paints buttons #c36 - keep quiz buttons in their own colors; keyboard-safe submit */
-html .opr-quiz .opr-quiz__opt:is(:hover,:focus){background:#f5f6fa;color:#001b3f}
-html .opr-quiz .opr-quiz__opt[aria-pressed="true"]:is(:hover,:focus){background:#fdeef6;color:#001b3f}
-html .opr-quiz .opr-quiz__back:is(:hover,:focus),html .opr-quiz .opr-quiz__close:is(:hover,:focus){background:#f5f6fa;color:#001b3f}
-html .opr-quiz .elementor-field-type-submit{position:sticky;bottom:-28px;z-index:2;background:#fff;padding-top:12px!important;padding-bottom:16px!important;margin-bottom:-16px}
-@media (max-width:540px){html .opr-quiz .elementor-field-type-submit{bottom:-24px}}
 /* video modal */
 .opr-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,19,46,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;font-family:"Heebo",system-ui,sans-serif;direction:rtl}
 .opr-modal[hidden]{display:none}
@@ -383,6 +388,25 @@ html .opr-quiz .elementor-field-type-submit{position:sticky;bottom:-28px;z-index
   });
 })();
 (function () {
+  // 3D card tilt (Jonathan, 05/12/2026): desktop only, follows the pointer, max ~7 degrees, springs back on leave
+  var card = document.getElementById('lead-form');
+  if (!card || !window.matchMedia('(hover:hover) and (pointer:fine)').matches || window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var raf = 0, ev = null;
+  function paint() {
+    raf = 0; var r = card.getBoundingClientRect();
+    var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+    card.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg');
+    card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  }
+  card.addEventListener('pointerenter', function () { card.style.transition = 'transform 160ms ease-out'; card.style.setProperty('--glare', '1'); });
+  card.addEventListener('pointermove', function (e) { ev = e; if (!raf) raf = requestAnimationFrame(paint); });
+  card.addEventListener('pointerleave', function () {
+    card.style.transition = ''; card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); card.style.setProperty('--glare', '0');
+  });
+})();
+(function () {
   // Lead quiz (Jonathan, 05/12/2026): the form becomes a button that opens three one-tap questions, then the form.
   // The answers travel in the form's "role" field as role|employees|age|fit (no new Elementor fields needed); Make splits them.
   var root = document.getElementById('opr'), quiz = document.querySelector('.opr-quiz'), card = document.getElementById('lead-form');
@@ -421,23 +445,13 @@ html .opr-quiz .elementor-field-type-submit{position:sticky;bottom:-28px;z-index
   function open(trigger) {
     lastFocus = trigger || document.activeElement;
     quiz.hidden = false; document.documentElement.classList.add('opr-quiz-open');
-    fitVV();
     show(ans.role && ans.employees && ans.age ? 3 : 0);
   }
   function close() {
     if (quiz.hidden) return;
     quiz.hidden = true; document.documentElement.classList.remove('opr-quiz-open');
-    fitVV();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
-  // ux 05/12: size the overlay to the visible area, so the phone keyboard never hides the send button
-  var vv = window.visualViewport;
-  function fitVV() {
-    if (!vv || quiz.hidden) { quiz.style.top = ''; quiz.style.height = ''; quiz.style.bottom = ''; return; }
-    quiz.style.top = vv.offsetTop + 'px'; quiz.style.height = vv.height + 'px'; quiz.style.bottom = 'auto';
-    var a = document.activeElement; if (a && a.matches && a.matches('.opr-quiz input') && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
-  }
-  if (vv) { vv.addEventListener('resize', fitVV); vv.addEventListener('scroll', fitVV); }
   cta.addEventListener('click', function () { open(cta); });
   root.querySelectorAll('a[href="#lead-form"]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); open(a); });
