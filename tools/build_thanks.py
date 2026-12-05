@@ -55,7 +55,7 @@ CSS = LEGAL_CSS + '''
 .ty-pick__head .ol-kicker{margin-bottom:14px}
 .orca-legal2 .ty-pick__head h2{color:#fff;font-size:clamp(30px,4.2vw,46px);font-weight:900;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 
-.ty-choices{position:relative;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:clamp(16px,2.4vw,28px)}
+.ty-choices{position:relative;max-width:540px;margin:0 auto;display:grid;grid-template-columns:1fr;align-items:stretch;gap:clamp(16px,2.4vw,28px)}
 .ty-or{align-self:center;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#001b3f;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:900;font-size:18px;box-shadow:0 0 0 6px rgba(0,27,63,.9),0 0 26px rgba(50,233,218,.25)}
 .ty-card{position:relative;display:flex;flex-direction:column;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);overflow:hidden;cursor:pointer;
   transition:transform 220ms cubic-bezier(.22,.8,.28,1),border-color 220ms,box-shadow 220ms}
@@ -173,19 +173,6 @@ def build(out, yt):
           <button type="button" class="ty-go">%(play)sלצפייה עכשיו</button>
         </div>
       </article>
-      <span class="ty-or" aria-hidden="true">או</span>
-      <article class="ty-card ty-card--pink" data-guide="goldfish" data-yt="%(yt_goldfish)s" data-title="פסיכולוגיית ״דג הזהב״">
-        <div class="ty-stage">
-          <div class="ty-float"><img class="ty-cover" src="images/guide-goldfish.webp" alt="כריכת ההדרכה: פסיכולוגיית דג הזהב" width="610" height="913"></div>
-          <span class="ty-play" aria-hidden="true">%(play)s</span>
-        </div>
-        <div class="ty-body">
-          <span class="ty-tag">הדרכה · דג הזהב</span>
-          <h3>פסיכולוגיית ״דג הזהב״</h3>
-          <p>כדי לשווק טוב ולהביא לקוחות מדויקים, אתה צריך לחשוב בדיוק כמו הלקוח הפוטנציאלי שלך. בהדרכה תלמד איך לדבר בשפה של <span class="ty-mark">״דג זהב״ עסיסי</span>, כזה שאתה רוצה שיהפוך ללקוח שלך.</p>
-          <button type="button" class="ty-go">%(play)sלצפייה עכשיו</button>
-        </div>
-      </article>
     </div>
   </section>
 </main>
@@ -196,10 +183,6 @@ def build(out, yt):
     <button type="button" class="ty-x" data-close aria-label="סגירה">×</button>
   </div>
   <div class="ty-frame"></div>
-  <div class="ty-modal__foot">
-    <span>נהנית? יש עוד אחת מחכה לך</span>
-    <button type="button" class="ty-switch" data-switch></button>
-  </div>
 </dialog>
 
 <footer class="ol-footer">
@@ -236,12 +219,12 @@ def build(out, yt):
       frame.innerHTML='<div class="ty-soon">הסרטון של ההדרכה הזו עוד לא חובר</div>';
     }
     var other=cards.filter(function(c){return c!==card;})[0];
-    sw.textContent=other?('לצפייה ב'+(other.getAttribute('data-guide')==='stardust'?'״אבק כוכבים״':'״דג הזהב״')+' ←'):'';
+    if(sw) sw.textContent=other?('לצפייה ב'+(other.getAttribute('data-guide')==='stardust'?'״אבק כוכבים״':'״דג הזהב״')+' ←'):'';
     if(!modal.open){ if(modal.showModal) modal.showModal(); else modal.setAttribute('open',''); }
   }
   function close(){ frame.innerHTML=''; if(modal.open){ modal.close ? modal.close() : modal.removeAttribute('open'); } }
   cards.forEach(function(card){ card.addEventListener('click',function(){ play(card); }); });
-  sw.addEventListener('click',function(){ var other=cards.filter(function(c){return c!==current;})[0]; if(other) play(other); });
+  if(sw) sw.addEventListener('click',function(){ var other=cards.filter(function(c){return c!==current;})[0]; if(other) play(other); });
   modal.addEventListener('click',function(e){ if(e.target===modal||e.target.closest('[data-close]')) close(); });
   modal.addEventListener('close',function(){ frame.innerHTML=''; });
 })();
@@ -254,7 +237,7 @@ def build(out, yt):
     os.makedirs(os.path.join(dest, 'images'), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, 'orca-home', 'images', 'guide-goldfish.webp'), os.path.join(dest, 'images', 'guide-goldfish.webp'))
     open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8').write(html)
-    missing = [k for k in ('stardust', 'goldfish') if not yt.get(k)]
+    missing = [k for k in ('stardust',) if not yt.get(k)]
     print('wrote pages/%s/index.html (%d bytes)%s' % (out, len(html), (', no video yet for: ' + ', '.join(missing)) if missing else ''))
 
 
@@ -271,6 +254,6 @@ if __name__ == '__main__':
             if not re.fullmatch(r'[A-Za-z0-9_-]{11}', v):
                 sys.exit('not a YouTube id: %s' % v)
             yt[k[2:]] = v
-    if out == 'orca-thanks' and len(yt) < 2:
-        sys.exit('the live thank-you page needs both video ids (--stardust and --goldfish)')
+    if out == 'orca-thanks' and not yt.get('stardust'):
+        sys.exit('the live thank-you page needs the --stardust video id (the goldfish guide was removed 06/12/2026)')
     build(out, yt)
