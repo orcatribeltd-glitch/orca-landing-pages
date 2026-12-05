@@ -104,6 +104,32 @@ body{margin:0;background:#001b3f}
 .opr-form .elementor-field-option{min-height:44px}
 .opr-form .elementor-field-option input{width:20px!important;height:20px!important;margin-top:1px!important}
 .opr footer a{display:inline-block;padding-block:12px}
+/* hero video floats (05/12/2026): the design hid them under 540px because their -30..-64px offsets hang off a phone; show them smaller and tucked to the frame edge instead */
+@media (max-width:539px){
+.opr .ot-float{display:block!important;scale:.8}
+.opr .ot-float[style*="left: -"]{left:-14px!important}
+.opr .ot-float[style*="right: -"]{right:-14px!important}
+}
+/* lead form, light card (Claude Design, 05/12/2026): soft paper tone, navy text, cyan offset frame, navy button with a pink offset ring */
+.opr #lead-form{background:#e9eef5!important;border:none!important;box-shadow:#001b3f -12px 12px 0 -1px,#32e9da -12px 12px 0 0,rgba(0,0,0,.4) 0 30px 70px!important}
+.opr #lead-form>p{color:#001b3f!important}
+.opr #lead-form>p>span{color:#c0006f!important;text-shadow:none!important}
+.opr #lead-form .opr-form .elementor-field-label{color:#13213d!important;font-size:16px!important;font-weight:700!important}
+.opr #lead-form .opr-form input.elementor-field-textual{background:#fff!important;border:1px solid #c6cfdc!important;border-radius:18px!important;color:#001b3f!important}
+.opr #lead-form .opr-form input.elementor-field-textual:focus{border-color:#001b3f!important;box-shadow:0 0 0 3px rgba(50,233,218,.45)!important}
+.opr #lead-form .opr-form .elementor-field-option label{color:#4a5468!important;font-size:14px!important}
+.opr #lead-form .opr-form .elementor-field-option input{accent-color:#001b3f}
+.opr #lead-form .opr-form .elementor-field-option a{color:#c0006f!important;font-weight:500}
+.opr #lead-form .opr-form button[type=submit]{background:#001b3f!important;color:#fff!important;box-shadow:-10px 10px 0 -1px #e9eef5,-10px 10px 0 0 #e50088!important}
+.opr #lead-form .opr-form button[type=submit]::after{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none;margin-inline-start:4px}
+@media (hover:hover) and (pointer:fine){.opr #lead-form .opr-form button[type=submit]:hover{box-shadow:-4px 4px 0 -1px #e9eef5,-4px 4px 0 0 #e50088,0 10px 28px rgba(0,27,63,.3)!important}}
+.opr #lead-form .opr-form .opr-err,.opr #lead-form .opr-form .elementor-message-danger,.opr #lead-form .opr-form .elementor-error .elementor-message{color:#c4003a!important}
+.opr #lead-form .opr-form .opr-invalid input.elementor-field-textual,.opr #lead-form .opr-form .elementor-error input.elementor-field-textual{border-color:#c4003a!important}
+.opr #lead-form .opr-form .elementor-message{color:#13213d}
+@media (max-width:540px){
+.opr #lead-form{box-shadow:#001b3f -6px 6px 0 -1px,#32e9da -6px 6px 0 0,rgba(0,0,0,.4) 0 30px 70px!important}
+.opr #lead-form .opr-form button[type=submit]{box-shadow:-6px 6px 0 -1px #e9eef5,-6px 6px 0 0 #e50088!important}
+}
 /* video modal */
 .opr-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,19,46,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;font-family:"Heebo",system-ui,sans-serif;direction:rtl}
 .opr-modal[hidden]{display:none}
