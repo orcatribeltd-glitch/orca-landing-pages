@@ -162,6 +162,20 @@ html.opr-quiz-open{overflow:hidden}
 .opr-quiz .elementor-field-group-role{display:none!important}
 .opr-quiz .elementor-form-fields-wrapper{grid-template-columns:1fr!important}
 @media (max-width:540px){.opr-quiz{place-items:start center;padding:12px}.opr-quiz__box{padding:18px 18px 24px;box-shadow:#001b3f -6px 6px 0 -1px,#32e9da -6px 6px 0 0,0 30px 70px rgba(0,0,0,.45)}}
+/* K6 palette (Jonathan, 05/12/2026): white card with a cyan-to-pink top strip, light grey fields, pink gradient button. Colours only; layout unchanged */
+html .opr #lead-form,html .opr-quiz__box{background:linear-gradient(90deg,#6ee0d8,#8f7fb5 50%,#d42a85) top/100% 14px no-repeat,#fff!important;border:1px solid #4a5468!important;box-shadow:0 30px 70px rgba(0,0,0,.4)!important;translate:none!important}
+html .opr #lead-form{padding-top:calc(clamp(28px,4vw,40px) + 10px)!important}
+html .opr-quiz__box{padding-top:32px}
+html .opr-light .opr-form input.elementor-field-textual{background:#f5f6fa!important;border-color:#d8dce6!important}
+html .opr-light .opr-form button[type=submit],html .opr-quiz-cta{background:linear-gradient(90deg,#d42a85,#ec4a9c)!important;color:#fff!important;box-shadow:0 12px 30px rgba(229,0,136,.28)!important}
+@media (hover:hover) and (pointer:fine){html .opr-light .opr-form button[type=submit]:hover,html .opr-quiz-cta:hover{box-shadow:0 14px 36px rgba(229,0,136,.42)!important}}
+html .opr-light .opr-form .elementor-field-option input{accent-color:#d42a85}
+html .opr-quiz__opt{background:#f5f6fa;border-color:#d8dce6}
+html .opr-quiz__opt[aria-pressed="true"]{border-color:#d42a85;background:#fdeef6;box-shadow:inset 0 0 0 1px #d42a85}
+@media (hover:hover) and (pointer:fine){html .opr-quiz__opt:hover{border-color:#d42a85}}
+html .opr-quiz__back,html .opr-quiz__close{background:#f5f6fa;border-color:#d8dce6}
+html .opr-quiz__dots span{background:#e3e6ee}
+html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c)}
 /* video modal */
 .opr-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,19,46,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;font-family:"Heebo",system-ui,sans-serif;direction:rtl}
 .opr-modal[hidden]{display:none}
