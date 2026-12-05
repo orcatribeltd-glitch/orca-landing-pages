@@ -280,11 +280,7 @@ body{margin:0;background:#001b3f}
   function quiet() { forms().forEach(function (f) { f.noValidate = true; }); }
   function mobileLabel() {
     root.querySelectorAll('.opr-form label[for$="-phone"]').forEach(function (l) { if (l.textContent.trim() === 'טלפון') l.textContent = 'טלפון נייד'; });
-    // optional fields say so (Jonathan, 05/12/2026)
-    root.querySelectorAll('.opr-form label[for$="-company"], .opr-form label[for$="-role"]').forEach(function (l) {
-      if (l.querySelector('.opr-opt')) return;
-      var s = document.createElement('span'); s.className = 'opr-opt'; s.textContent = ' (לא חובה)'; l.appendChild(s);
-    });
+    // "(לא חובה)" on company/role was removed at Jonathan's request (05/12/2026); the fields stay optional
   }
   quiet(); mobileLabel(); window.addEventListener('load', function () { quiet(); mobileLabel(); });
   function setErr(group, msg) {
