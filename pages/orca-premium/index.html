@@ -187,6 +187,12 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
 @media (max-width:540px){.opr .ot-tick__item{font-size:17px}.opr .ot-tick__item svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.opr .ot-tick__track{animation:none!important}}
 .opr .ot-tick+p{margin-top:clamp(40px,5vw,56px)!important}
+/* ux 05/12: theme hover/focus paints buttons #c36 - keep quiz buttons in their own colors; keyboard-safe submit */
+html .opr-quiz .opr-quiz__opt:is(:hover,:focus){background:#f5f6fa;color:#001b3f}
+html .opr-quiz .opr-quiz__opt[aria-pressed="true"]:is(:hover,:focus){background:#fdeef6;color:#001b3f}
+html .opr-quiz .opr-quiz__back:is(:hover,:focus),html .opr-quiz .opr-quiz__close:is(:hover,:focus){background:#f5f6fa;color:#001b3f}
+html .opr-quiz .elementor-field-type-submit{position:sticky;bottom:-28px;z-index:2;background:#fff;padding-top:12px!important;padding-bottom:16px!important;margin-bottom:-16px}
+@media (max-width:540px){html .opr-quiz .elementor-field-type-submit{bottom:-24px}}
 /* video modal */
 .opr-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,19,46,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;font-family:"Heebo",system-ui,sans-serif;direction:rtl}
 .opr-modal[hidden]{display:none}
@@ -415,13 +421,23 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
   function open(trigger) {
     lastFocus = trigger || document.activeElement;
     quiz.hidden = false; document.documentElement.classList.add('opr-quiz-open');
+    fitVV();
     show(ans.role && ans.employees && ans.age ? 3 : 0);
   }
   function close() {
     if (quiz.hidden) return;
     quiz.hidden = true; document.documentElement.classList.remove('opr-quiz-open');
+    fitVV();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
+  // ux 05/12: size the overlay to the visible area, so the phone keyboard never hides the send button
+  var vv = window.visualViewport;
+  function fitVV() {
+    if (!vv || quiz.hidden) { quiz.style.top = ''; quiz.style.height = ''; quiz.style.bottom = ''; return; }
+    quiz.style.top = vv.offsetTop + 'px'; quiz.style.height = vv.height + 'px'; quiz.style.bottom = 'auto';
+    var a = document.activeElement; if (a && a.matches && a.matches('.opr-quiz input') && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
+  }
+  if (vv) { vv.addEventListener('resize', fitVV); vv.addEventListener('scroll', fitVV); }
   cta.addEventListener('click', function () { open(cta); });
   root.querySelectorAll('a[href="#lead-form"]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); open(a); });
