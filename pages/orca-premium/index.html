@@ -155,6 +155,7 @@ html.opr-quiz-open{overflow:hidden}
 .opr-quiz__opts{display:flex;flex-direction:column;gap:12px}
 .opr-quiz__opt{display:flex;align-items:center;min-height:56px;padding:12px 18px;border-radius:16px;border:1px solid #c6cfdc;background:#fff;color:#001b3f;font-family:inherit;font-size:17px;font-weight:500;text-align:right;cursor:pointer;transition:border-color 120ms,background 120ms,transform 100ms;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .opr-quiz__opt:active{transform:scale(.98)}
+.opr-quiz__box:focus{outline:none}.opr-quiz__opt:focus{outline:none}.opr-quiz__opt:focus-visible{outline:2px dashed #d42a85;outline-offset:3px}
 .opr-quiz__opt[aria-pressed="true"]{border-color:#001b3f;background:#dff7f5;box-shadow:inset 0 0 0 1px #001b3f}
 @media (hover:hover) and (pointer:fine){.opr-quiz__opt:hover{border-color:#001b3f}}
 .opr-quiz :focus-visible{outline:2px solid #e50088;outline-offset:3px}
@@ -438,7 +439,8 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
       pack();
       var n = slot.querySelector('input[name="form_fields[full_name]"]'); if (n) n.focus({ preventScroll: true });
     } else {
-      var b = steps[i].querySelector('[aria-pressed="true"]') || steps[i].querySelector('button'); if (b) b.focus({ preventScroll: true });
+      // Focus the box, not an answer: a focused first answer looked pre-selected (Jonathan, 05/12/2026)
+      var bx = quiz.querySelector('.opr-quiz__box'); bx.setAttribute('tabindex', '-1'); bx.focus({ preventScroll: true });
     }
     quiz.querySelector('.opr-quiz__box').scrollTop = 0;
   }
