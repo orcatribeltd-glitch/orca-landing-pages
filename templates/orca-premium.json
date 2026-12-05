@@ -123,7 +123,7 @@
               "redirect",
               "webhook"
             ],
-            "redirect_to": "https://www.orcatribe.co.il/ty/",
+            "redirect_to": "https://www.orcatribe.co.il/ty-topbiz/",
             "success_message": "תודה! קיבלנו את הפרטים, ונחזור אליכם בטלפון בהקדם",
             "required_field_message": "זה שדה חובה",
             "invalid_message": "משהו לא תקין בפרטים, בדקו ונסו שוב",
