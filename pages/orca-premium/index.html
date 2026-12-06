@@ -605,12 +605,13 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
     if (quiz.hidden) return;
     if (ev.key === 'Escape') { close(); return; }
     if (ev.key !== 'Tab') return;
-    var f = [].slice.call(quiz.querySelectorAll('button, input, select, textarea, a[href]')).filter(function (el) { return el.offsetParent !== null && !el.disabled && el.type !== 'hidden' && el.tabIndex !== -1; });
+    var f = [].slice.call(quiz.querySelectorAll('button, input, select, textarea, a[href]')).filter(function (el) { return el.offsetParent !== null && !el.disabled && el.type !== 'hidden' && el.tabIndex !== -1 && !el.closest('[hidden]') && getComputedStyle(el).visibility !== 'hidden'; });
     ev.preventDefault(); ev.stopImmediatePropagation();
     if (!f.length) return;
     var i = f.indexOf(document.activeElement), n = f.length;
     var next = i === -1 ? (ev.shiftKey ? f[n - 1] : f[0]) : f[(i + (ev.shiftKey ? -1 : 1) + n) % n];
     next.focus();
+    if (document.activeElement !== next && f.length > 1) f[(f.indexOf(next) + (ev.shiftKey ? -1 : 1) + n) % n].focus();
   }, true);
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.opr-quiz button[type=submit]'); if (btn) pack();
