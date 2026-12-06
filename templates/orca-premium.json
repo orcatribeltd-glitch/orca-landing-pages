@@ -117,7 +117,7 @@
             "show_labels": "true",
             "mark_required": "",
             "label_position": "above",
-            "button_text": "לפגישת ייעוץ ללא עלות",
+            "button_text": "לשיחת ייעוץ ללא עלות",
             "button_width": "100",
             "submit_actions": [
               "redirect",
