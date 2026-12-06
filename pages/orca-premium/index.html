@@ -177,9 +177,14 @@ html .opr #lead-form.opr-light .opr-quiz-cta:active{transform:translateZ(70px) t
 @keyframes otCardFloat{0%,100%{transform:perspective(1100px) rotateX(3deg) rotateY(-3deg) translateY(0)}50%{transform:perspective(1100px) rotateX(-2deg) rotateY(3deg) translateY(-6px)}}
 @media (hover:none),(pointer:coarse){html .opr #lead-form.opr-light{animation:otCardFloat 7s ease-in-out infinite}}
 @media (prefers-reduced-motion:reduce){html .opr #lead-form.opr-light{animation:none;transform:none;transition:none}}
+/* ux 06/12/2026: the general ".opr button{margin:0}" was eating the gap above the CTA; sway pauses off-screen; 320px steps */
+html .opr #lead-form .opr-quiz-cta{margin-top:28px}
+@media (max-width:540px){html .opr #lead-form .opr-quiz-cta{margin-top:22px}}
+html .opr #lead-form.opr-light.is-off{animation-play-state:paused}
+@media (max-width:340px){.opr .ot-steps__bar>span{font-size:11.5px}}
 html .opr-quiz__box{padding-top:32px}
 html .opr-light .opr-form input.elementor-field-textual{background:#f5f6fa!important;border-color:#d8dce6!important}
-html .opr-light .opr-form button[type=submit],html .opr-quiz-cta{background:linear-gradient(90deg,#d42a85,#ec4a9c)!important;color:#fff!important;box-shadow:0 12px 30px rgba(229,0,136,.28)!important}
+html .opr-light .opr-form button[type=submit],html .opr-quiz-cta{background:linear-gradient(90deg,#c41d7a,#d42a85)!important;color:#fff!important;box-shadow:0 12px 30px rgba(229,0,136,.28)!important}
 @media (hover:hover) and (pointer:fine){html .opr-light .opr-form button[type=submit]:hover,html .opr-quiz-cta:hover{box-shadow:0 14px 36px rgba(229,0,136,.42)!important}}
 html .opr-light .opr-form .elementor-field-option input{accent-color:#d42a85}
 html .opr-quiz__opt{background:#f5f6fa;border-color:#d8dce6}
@@ -489,7 +494,7 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
         })(performance.now());
       });
     }
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .45 });
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .25 });
     io.observe(card);
   });
 })();
@@ -536,13 +541,16 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
   var Q = ['כמה עובדים יש בחברה?', 'מה התפקיד שלך בחברה?', 'כמה זמן החברה קיימת?', 'איך חוזרים אליך?'];
   var title = quiz.querySelector('#opr-quiz-title'), steps = [].slice.call(quiz.querySelectorAll('.opr-quiz__step'));
   var dots = [].slice.call(quiz.querySelectorAll('.opr-quiz__dots span')), back = quiz.querySelector('.opr-quiz__back');
-  var slot = quiz.querySelector('.opr-quiz__form'), ans = {}, cur = 0, lastFocus = null;
+  var slot = quiz.querySelector('.opr-quiz__form'), ans = {}, cur = 0, lastFocus = null, busy = false, pushed = false, KEYS = ['employees', 'role', 'age'];
   function fit() { return ans.employees !== 'עד 10' && ans.role !== 'תפקיד אחר' && ans.age !== 'פחות משנה' ? 'מתאים' : 'פחות מתאים'; }
   function pack() {
     var r = document.querySelector('.opr-form input[name="form_fields[role]"]');
     if (r && ans.role && ans.employees && ans.age) r.value = [ans.role, ans.employees, ans.age, fit()].join('|');
   }
   function show(i) {
+    busy = false;
+    // Never reach the form with an unanswered question (ux 06/12/2026)
+    if (i === 3) { for (var m = 0; m < 3; m++) { if (!ans[KEYS[m]]) { i = m; break; } } }
     cur = i;
     steps.forEach(function (s, k) { s.hidden = k !== i; });
     title.textContent = Q[i];
@@ -562,35 +570,48 @@ html .opr-quiz__dots span.is-on{background:linear-gradient(90deg,#d42a85,#ec4a9c
   function open(trigger) {
     lastFocus = trigger || document.activeElement;
     quiz.hidden = false; document.documentElement.classList.add('opr-quiz-open');
+    // Phone back button closes the quiz instead of leaving the page (ux 06/12/2026)
+    if (!pushed) { try { history.pushState({ oprQuiz: 1 }, ''); pushed = true; } catch (e) {} }
     show(ans.role && ans.employees && ans.age ? 3 : 0);
   }
-  function close() {
+  function close(fromHistory) {
     if (quiz.hidden) return;
     quiz.hidden = true; document.documentElement.classList.remove('opr-quiz-open');
+    if (pushed) { pushed = false; if (!fromHistory) history.back(); }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   cta.addEventListener('click', function () { open(cta); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { card.classList.toggle('is-off', !es[0].isIntersecting); }).observe(card);
   root.querySelectorAll('a[href="#lead-form"]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); open(a); });
   });
   quiz.addEventListener('click', function (ev) {
     if (ev.target === quiz || ev.target.closest('.opr-quiz__close')) { close(); return; }
     if (ev.target.closest('.opr-quiz__back')) { show(Math.max(0, cur - 1)); return; }
-    var o = ev.target.closest('.opr-quiz__opt'); if (!o) return;
+    var o = ev.target.closest('.opr-quiz__opt'); if (!o || busy) return;
+    busy = true; // a fast double tap must not skip the next question (ux 06/12/2026)
     o.parentElement.querySelectorAll('.opr-quiz__opt').forEach(function (x) { x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
     ans[o.getAttribute('data-key')] = o.getAttribute('data-val');
     setTimeout(function () { show(cur + 1); }, 160);
   });
-  document.addEventListener('keydown', function (ev) {
+  window.addEventListener('popstate', function () {
+    if (quiz.hidden) return;
+    pushed = false;
+    if (cur > 0) { show(cur - 1); try { history.pushState({ oprQuiz: 1 }, ''); pushed = true; } catch (e) {} }
+    else close(true);
+  });
+  // Capture phase on window: the cookie banner also listens for Tab and pulled focus out of the quiz (ux 06/12/2026)
+  window.addEventListener('keydown', function (ev) {
     if (quiz.hidden) return;
     if (ev.key === 'Escape') { close(); return; }
     if (ev.key !== 'Tab') return;
-    var f = [].slice.call(quiz.querySelectorAll('button, input, a[href]')).filter(function (el) { return el.offsetParent !== null && !el.disabled; });
+    var f = [].slice.call(quiz.querySelectorAll('button, input, select, textarea, a[href]')).filter(function (el) { return el.offsetParent !== null && !el.disabled && el.type !== 'hidden' && el.tabIndex !== -1; });
+    ev.preventDefault(); ev.stopImmediatePropagation();
     if (!f.length) return;
-    var first = f[0], lastEl = f[f.length - 1];
-    if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); lastEl.focus(); }
-    else if (!ev.shiftKey && document.activeElement === lastEl) { ev.preventDefault(); first.focus(); }
-  });
+    var i = f.indexOf(document.activeElement), n = f.length;
+    var next = i === -1 ? (ev.shiftKey ? f[n - 1] : f[0]) : f[(i + (ev.shiftKey ? -1 : 1) + n) % n];
+    next.focus();
+  }, true);
   document.addEventListener('click', function (e) {
     var btn = e.target.closest && e.target.closest('.opr-quiz button[type=submit]'); if (btn) pack();
   }, true);
