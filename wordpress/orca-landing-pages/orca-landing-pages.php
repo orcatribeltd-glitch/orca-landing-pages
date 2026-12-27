@@ -3,7 +3,7 @@
  * Plugin Name: Orca Landing Pages (GitHub)
  * Plugin URI:  https://github.com/orcatribeltd-glitch/orca-landing-pages
  * Description: מציג דפי נחיתה ישירות מריפו GitHub ([landing_page name="…"]), ויוצר עמודים חדשים כטיוטה לפי pages.json בריפו, וממיר עמודי אלמנטור קיימים ל-HTML עם גיבוי כתבנית. כל push מתעדכן באתר, בלי FTP.
- * Version:     1.14.6
+ * Version:     1.14.7
  * Author:      Orca Tribe
  * Text Domain: orca-landing-pages
  */
@@ -17,7 +17,7 @@ final class Orca_Landing_Pages
     const OPTION      = 'olp_settings';
     const CACHE_PFX   = 'olp_page_';
     const STALE_PFX   = 'olp_stale_';
-    const VERSION = '1.14.6';
+    const VERSION = '1.14.7';
     const FOOTER_MAX_CHARS = 1500; // a footer is a few lines; a legal document is thousands of characters
     const PAGE_CACHE_SECONDS = 60;
     const GEN_OPTION  = 'olp_cache_generation';
@@ -1101,6 +1101,11 @@ final class Orca_Landing_Pages
                 'policy_url'  => esc_url_raw((string) ($cb['policy_url'] ?? '')),
                 'message'      => sanitize_text_field((string) ($cb['message'] ?? '')),
                 'accept_label' => sanitize_text_field((string) ($cb['accept_label'] ?? '')),
+                // CookieYes (cloud banner, no wp-admin text access): Hebrew copy approved by Jonathan for influence-club, 27/12/2026.
+                'cky' => array_map('sanitize_text_field', array_intersect_key(
+                    is_array($cb['cookieyes'] ?? null) ? array_map('strval', $cb['cookieyes']) : [],
+                    array_flip(['title', 'message', 'accept', 'reject', 'settings'])
+                )),
             ], false);
         } else {
             delete_option('olp_cookie_banner');
@@ -1324,6 +1329,22 @@ final class Orca_Landing_Pages
         // A document link with no text is an invisible, focusable link: hide it until it has a label.
         $css .= '.cmplz-cookiebanner .cmplz-documents a.cmplz-link:empty{display:none !important}';
         echo '<style id="olp-cookie-banner">' . $css . '</style>';
+        $cky = array_filter(is_array($cfg['cky'] ?? null) ? $cfg['cky'] : [], 'strlen');
+        if ($cky) {
+            // Translate the CookieYes notice in the browser (its text lives in the CookieYes cloud account).
+            // The banner stays hidden until translated, but shows anyway after 3s so consent is never blocked.
+            echo '<style id="olp-cky">.cky-consent-container .cky-consent-bar{direction:rtl;text-align:right}'
+                . '.cky-consent-container:not([data-olp-he]){visibility:hidden;animation:olpCkyShow 0s 3s forwards}@keyframes olpCkyShow{to{visibility:visible}}</style>';
+            echo '<script>(function(c){function set(el,t){if(el&&t&&el.textContent.trim()!==t){el.textContent=t;}}'
+                . 'function btn(sel,t){document.querySelectorAll(".cky-consent-container "+sel).forEach(function(b){set(b,t);if(t)b.setAttribute("aria-label",t);});}'
+                . 'function fix(){var box=document.querySelector(".cky-consent-container");if(!box)return false;'
+                . 'set(box.querySelector(".cky-title"),c.title);if(c.title)box.setAttribute("aria-label",c.title);'
+                . 'var d=box.querySelector(".cky-notice-des");if(d&&c.message){var p=d.querySelector("p")||d;set(p,c.message);}'
+                . 'btn(".cky-btn-accept",c.accept);btn(".cky-btn-reject",c.reject);btn(".cky-btn-customize",c.settings);'
+                . 'box.setAttribute("data-olp-he","1");return true;}'
+                . 'var n=0,iv=setInterval(function(){n++;fix();if(n>100)clearInterval(iv);},200);'
+                . 'document.addEventListener("DOMContentLoaded",fix);})(' . wp_json_encode($cky, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ');</script>';
+        }
         $t = (string) ($cfg['policy_text'] ?? ''); $u = (string) ($cfg['policy_url'] ?? '');
         $m = (string) ($cfg['message'] ?? ''); $al = (string) ($cfg['accept_label'] ?? '');
         if (($t === '' || $u === '') && $m === '' && $al === '') { return; }

@@ -25,7 +25,16 @@
     "google_verification": [
       "googlea3726d2a4adf5c80.html"
     ],
-    "site_css": ".page-id-363 .ue_timeline_item,.page-id-363 .ue_timeline_item *{opacity:1 !important;transform:none !important;filter:none !important}"
+    "site_css": ".page-id-363 .ue_timeline_item,.page-id-363 .ue_timeline_item *{opacity:1 !important;transform:none !important;filter:none !important}@media (max-width:767px){.cky-consent-container{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:100%!important}.cky-consent-container .cky-consent-bar{padding:12px 14px 10px!important;border-radius:12px 12px 0 0!important}.cky-consent-container .cky-title{font-size:15px!important;margin:0 0 4px!important}.cky-consent-container .cky-notice-des,.cky-consent-container .cky-notice-des p{font-size:13px!important;line-height:1.45!important;margin:0!important}.cky-consent-container .cky-notice-btn-wrapper{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;margin-top:10px!important}.cky-consent-container .cky-notice-btn-wrapper .cky-btn{flex:1 1 0!important;margin:0!important;padding:9px 4px!important;font-size:13px!important;min-height:40px!important;width:auto!important}.cky-consent-container .cky-notice-btn-wrapper .cky-btn-accept{order:-1!important;flex:1.3 1 0!important}}@media (max-width:767px){#ea11y-root{position:relative!important;z-index:1!important}}",
+    "cookie_banner": {
+      "cookieyes": {
+        "title": "האתר משתמש בעוגיות",
+        "message": "העוגיות עוזרות לאתר לעבוד טוב, למדוד כניסות ולהציג לך תוכן ומודעות שמתאימים לך. לחיצה על ״אישור הכל״ היא הסכמה לכך.",
+        "accept": "אישור הכל",
+        "settings": "הגדרות",
+        "reject": "דחיית הכל"
+      }
+    }
   },
   "orcatribe.co.il": {
     "convert": [
